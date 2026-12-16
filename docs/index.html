@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电脑配置检测与适配助手 · 下载</title>
+<meta name="description" content="免安装的电脑硬件体检工具：检测配置，判断能不能装 Windows 11/10、Linux、macOS，以及 99 款常见软件能不能跑得动。双击即用，离线可用。">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e9f2;
+  --primary:#4f46e5;--primary-soft:#eef2ff;--success:#10b981;--warn:#f59e0b;--danger:#ef4444;
+  --shadow:0 6px 26px rgba(31,41,55,.07);--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 40px}
+a{color:var(--primary)}
+
+/* 顶部 */
+.top{padding:26px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  display:grid;place-items:center;font-size:19px;box-shadow:0 5px 14px rgba(79,70,229,.28)}
+.top-name{font-weight:700;font-size:15px}
+.top-sub{color:var(--muted);font-size:12px}
+
+/* Hero */
+.hero{padding:52px 0 20px;text-align:center}
+.hero h1{font-size:32px;line-height:1.35;letter-spacing:-.5px}
+.hero .lead{color:var(--muted);font-size:15.5px;margin-top:14px;max-width:620px;margin-inline:auto}
+.hero .lead b{color:var(--text)}
+.badge-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--muted);border-radius:999px;
+  padding:5px 13px;font-size:12.5px}
+.dl{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(135deg,#4f46e5,#7c3aed);
+  color:#fff;text-decoration:none;padding:15px 30px;border-radius:12px;font-size:16px;font-weight:700;
+  box-shadow:0 10px 24px rgba(79,70,229,.28);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,70,229,.34)}
+.btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:none;
+  font-weight:600;font-size:14px;padding:13px 22px}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:none;box-shadow:none}
+.meta{color:var(--muted);font-size:12.5px;margin-top:14px}
+.dl-help{margin:18px auto 0;max-width:560px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;
+  padding:12px 16px;text-align:left;font-size:12.5px;color:#92400e}
+.dl-help-t{font-weight:700;margin-bottom:4px}
+.dl-help-b{line-height:1.7}
+.dl-help-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.btn-mini{background:#fff;border:1px solid #f59e0b;color:#92400e;border-radius:8px;padding:6px 12px;
+  font-size:12px;cursor:pointer;font-weight:600;transition:.15s}
+.btn-mini:hover{background:#fef3c7}
+.plat-dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.plat-dl .btn-mini{background:var(--primary-soft);border-color:#c7d2fe;color:var(--primary);text-decoration:none;display:inline-flex;align-items:center}
+.plat-dl .btn-mini:hover{background:#e0e7ff}
+.plat-tip{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.7}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;
+  padding:10px 18px;border-radius:9px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* 卡片区 */
+section{margin-top:44px}
+.sec-title{font-size:19px;text-align:center;margin-bottom:6px}
+.sec-sub{color:var(--muted);font-size:13.5px;text-align:center;margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 20px 22px;box-shadow:var(--shadow)}
+.card .ic{width:36px;height:36px;border-radius:11px;background:var(--primary-soft);display:grid;
+  place-items:center;font-size:18px;margin-bottom:12px}
+.card h3{font-size:15.5px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:13px;line-height:1.75}
+.card ul{list-style:none;margin-top:9px}
+.card li{color:var(--muted);font-size:12.5px;padding-left:15px;position:relative;line-height:1.9}
+.card li::before{content:"·";position:absolute;left:5px;color:var(--primary);font-weight:700}
+
+/* 预览图 */
+.shot{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px;box-shadow:var(--shadow)}
+.shot img{width:100%;display:block;border-radius:10px}
+
+/* 步骤 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;
+  font-weight:700;display:grid;place-items:center;margin-bottom:10px}
+.step h4{font-size:14.5px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:12.5px;line-height:1.75}
+
+/* FAQ */
+.faq{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.faq details{border-bottom:1px solid var(--border)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:15px 20px;font-weight:600;font-size:14px;list-style:none;
+  display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--primary);font-size:18px;font-weight:400;flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 20px 16px;color:var(--muted);font-size:13.5px;line-height:1.8}
+.faq .ans b{color:#b45309}
+.faq .ans code{background:#f4f6fb;border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:12.5px}
+
+/* 系统兼容 */
+.compat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compat .item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.compat .item h4{font-size:14px;margin-bottom:6px}
+.compat .item p{color:var(--muted);font-size:12.5px}
+
+/* 页脚 */
+footer{margin-top:52px;text-align:center}
+.footer-qr{width:112px;height:112px;display:block;background:#fff;border:1px solid rgba(229,233,242,.9);
+  border-radius:12px;padding:6px;margin:0 auto;box-shadow:0 2px 10px rgba(31,41,55,.05)}
+.footer-brand{font-size:16px;font-weight:800;letter-spacing:2px;margin-top:14px;
+  background:linear-gradient(90deg,#4f46e5,#7c3aed 65%,#a855f7);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:inline-block}
+.footer-sub{color:var(--muted);font-size:12px;margin-top:7px}
+.footer-note{color:var(--muted);font-size:11.5px;margin-top:18px;line-height:1.9}
+
+@media(max-width:760px){
+  .hero{padding:36px 0 10px}
+  .hero h1{font-size:24px}
+  .hero .lead{font-size:14px}
+  .cards,.steps,.compat{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  section{margin-top:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">🖥️</div>
+    <div>
+      <div class="top-name">电脑配置检测与适配助手</div>
+      <div class="top-sub">免安装 · 零依赖 · 离线可用</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>这台电脑，到底能装什么？</h1>
+    <p class="lead">插上 U 盘，带到任何一台 Windows 电脑上，双击运行，<b>三分钟给出答案</b>：硬件配置全清单、能不能装 Win11、某个软件跑不跑得动。</p>
+    <div class="badge-row">
+      <span class="chip">无需安装 Python</span>
+      <span class="chip">不联网也能用</span>
+      <span class="chip">内置 99 款软件库</span>
+      <span class="chip">硬件信息不上传</span>
+      <span class="chip">支持 Win7</span>
+    </div>
+    <div class="dl">
+      <a class="btn dl-link" data-file="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck.exe" href="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck.exe" download="电脑检测助手.exe">⬇ 下载 64 位版 · 5.1 MB</a>
+      <a class="btn btn-ghost dl-link" data-file="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_win32.exe" href="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_win32.exe" download="电脑检测助手_32位.exe">⬇ 32 位版 · 5.5 MB</a>
+    </div>
+    <div class="meta">v2.1 兼容版 · 支持 Windows 7 / 10 / 11 · <a href="#features">先看功能 ↓</a></div>
+    <div class="meta" style="margin-top:6px">不确定系统是 32 位还是 64 位？选 32 位版即可，它在 64 位系统上也能运行</div>
+    <div class="dl-help" id="dlHelp">
+      <div class="dl-help-t">点了没反应 / 被拦截？</div>
+      <div class="dl-help-b">部分浏览器或内置窗口会拦截 exe 下载。请用 <b>Chrome / Edge 打开本页</b>再下载；或点下面按钮复制直链，粘贴到浏览器地址栏回车即可。</div>
+      <div class="dl-help-actions">
+        <button type="button" class="btn-mini" onclick="copyLink('https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck.exe')">复制 64 位版链接</button>
+        <button type="button" class="btn-mini" onclick="copyLink('https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_win32.exe')">复制 32 位版链接</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="sec-title">它能回答三类问题</div>
+    <div class="sec-sub">问什么答什么，不堆术语</div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic">🔍</div>
+        <h3>硬件体检</h3>
+        <p>一次读取，表格化呈现完整配置，含品牌型号。</p>
+        <ul>
+          <li>CPU 型号、核心 / 线程、频率</li>
+          <li>显卡型号与显存、内存容量与频率</li>
+          <li>硬盘型号、容量、SSD / HDD 识别</li>
+          <li>主板、BIOS、TPM、安全启动、分辨率</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic">🪟</div>
+        <h3>系统适配</h3>
+        <p>默认只给 Windows 系列结论，中国用户最常问的那几个问题。</p>
+        <ul>
+          <li>Win11：TPM 2.0、安全启动、CPU 支持列表逐项核对</li>
+          <li>Win10：门槛检查，并提示已停止支持</li>
+          <li>问到 Linux / macOS 才评估，不主动打扰</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ic">🧩</div>
+        <h3>软件适配</h3>
+        <p>问「能装 CAD 吗」，直接给结论和解决建议。</p>
+        <ul>
+          <li>99 款常见软件：办公、设计、开发、AI、剪辑</li>
+          <li>逐项对比要求值与实测值，不满足的标红</li>
+          <li>未收录的软件自动联网检索，附来源链接</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">界面长这样</div>
+    <div class="sec-sub">问答式交互，不用看懂参数也能得到结论</div>
+    <div class="shot"><img src="preview.png" alt="电脑配置检测与适配助手 界面预览"></div>
+  </section>
+
+  <section>
+    <div class="sec-title">三步用起来</div>
+    <div class="sec-sub">没有安装流程，没有账号，没有广告</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>双击运行</h4><p>下载后直接双击 <code>电脑检测助手.exe</code>，无需安装，也不需要装 Python。</p></div>
+      <div class="step"><div class="n">2</div><h4>等待自动打开</h4><p>浏览器会自动弹出本地页面。检测约 10~15 秒，之后秒开，数据只留在本机。</p></div>
+      <div class="step"><div class="n">3</div><h4>直接提问</h4><p>输入「能装 Win11 吗」「PS 能用吗」，或点快捷问题，立刻得到结论与建议。</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-title">常见问题</div>
+    <div class="sec-sub">第一次运行多半会碰到这几件事</div>
+    <div class="faq">
+      <details open>
+        <summary>提示「Windows 已保护你的电脑」怎么办？</summary>
+        <div class="ans">这是 <b>SmartScreen 对待未购买代码签名证书的程序的常规提示</b>，不代表文件有问题。点左侧「更多信息」，再点「仍要运行」即可。本程序不联网上传任何硬件信息，源码与打包方式可自行核验。</div>
+      </details>
+      <details>
+        <summary>杀毒软件报毒是真的吗？</summary>
+        <div class="ans">大概率是<b>启发式误报</b>。本程序用 PyInstaller 打包成单文件，这类「自解压 + 启动子进程」的结构常被误判。可将其加入杀软白名单；若仍有疑虑，可改用 <code>电脑检测助手.py</code> 源码方式运行（需 Python 3）。</div>
+      </details>
+      <details>
+        <summary>需要联网吗？</summary>
+        <div class="ans"><b>不需要。</b>硬件检测、系统建议、99 款软件库全部离线完成。只有当你问到未收录的软件、或明确说「联网查 XX 最新要求」时，才会联网检索并给出处链接；断网时自动降级，不影响其它功能。</div>
+      </details>
+      <details>
+        <summary>能让它检测别人的电脑吗？</summary>
+        <div class="ans"><b>不能远程检测。</b>它读的是「运行它的那台电脑」的硬件，所以给同事、亲友看配置时，要把程序拷到那台电脑上再运行。也正因如此，它没有联网上报，也不需要账号。</div>
+      </details>
+      <details>
+        <summary>会收集我的硬件信息吗？</summary>
+        <div class="ans">不会。所有检测都在本机完成，页面只监听 <code>127.0.0.1</code>，局域网内其它设备也访问不到。程序不含任何上报接口。</div>
+      </details>
+      <details>
+        <summary>Windows 7 真的能用吗？</summary>
+        <div class="ans">能。这一版改用 Python 3.8 打包，并针对 Win7 自带的旧版 PowerShell 做了兼容：检测脚本会自动回退到 WMI 接口，不再依赖 Win8 之后才有的命令。若是 32 位 Win7，请下载 32 位版；64 位系统两个版本都能运行。</div>
+      </details>
+      <details>
+        <summary>Linux / macOS 能用吗？</summary>
+        <div class="ans">可以，但不是这个 exe。到下方「平台支持」区下载对应系统的封装包：macOS 是 <code>.app</code> 应用、Linux 是桌面快捷方式，<b>双击即可运行</b>，无需敲命令。两个平台都需系统自带 Python 3（绝大多数系统已预装）。若系统提示"来自身份不明的开发者"或"不受信任"，右键选"打开"即可；详细步骤见压缩包内的「使用说明.txt」。</div>
+      </details>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="sec-title">平台支持</div>
+    <div class="compat">
+      <div class="item">
+        <h4>Windows 7 / 8 / 10 / 11（32/64 位）</h4>
+        <p>提供 32 位与 64 位两个独立 exe。检测最完整：TPM、安全启动、SSD/HDD、主板与 BIOS 均可读取；Win7 走 WMI 兼容路径。需 Windows 7 SP1 及以上系统。</p>
+      </div>
+      <div class="item">
+        <h4>Linux / macOS</h4>
+        <p>提供双击即用的封装包（Linux 桌面快捷方式 / macOS 应用），读取 CPU、内存、显卡、磁盘与系统信息。需系统自带 Python 3。</p>
+        <div class="plat-dl">
+          <a class="btn-mini dl-link" data-file="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_macOS.zip" href="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_macOS.zip" download="电脑检测助手_macOS.zip">⬇ macOS 版 · 155 KB</a>
+          <a class="btn-mini dl-link" data-file="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_Linux.zip" href="https://github.com/ChinaX5/pc-health-check/releases/latest/download/PcHealthCheck_Linux.zip" download="电脑检测助手_Linux.zip">⬇ Linux 版 · 68 KB</a>
+        </div>
+        <p class="plat-tip">下载后解压：macOS 双击「电脑检测助手.app」，Linux 双击「电脑检测助手.desktop」即可。若系统拦截，右键选"打开"；详细步骤见包内「使用说明.txt」。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img class="footer-qr" src="qr.png" alt="公众号二维码">
+    <div class="footer-brand">小百出品 · 必是精品</div>
+    <div class="footer-sub">扫码关注公众号，获取更多实用工具与电脑知识</div>
+    <div class="footer-note" style="margin-bottom:8px"><a href="https://github.com/ChinaX5/pc-health-check">在 GitHub 查看源码 / 提交问题</a></div>
+    <div class="footer-note">电脑配置检测与适配助手 · 检测结果仅供参考，最终以官方要求为准<br>Windows 版为免安装单文件；Linux / macOS 版为双击即用封装，需系统自带 Python 3</div>
+  </footer>
+
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  // 下载链接已直接指向 GitHub Releases 资产，移除平台专用 sharecode 逻辑
+  window.copyLink = function(url){
+    var done = function(){ showToast('链接已复制，粘贴到浏览器地址栏即可下载'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url, done); });
+    } else { fallbackCopy(url, done); }
+  };
+  function fallbackCopy(text, done){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制链接'); }
+    document.body.removeChild(ta);
+  }
+  var toastTimer=null;
+  function showToast(msg){
+    var t=document.getElementById('toast'); if(!t) return;
+    t.textContent=msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

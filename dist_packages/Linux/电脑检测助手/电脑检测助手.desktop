@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=电脑检测助手
+Comment=硬件体检 · 系统适配 · 软件兼容
+Exec=bash "%k/启动助手.sh"
+Icon=%k/icon.png
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true

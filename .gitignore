@@ -1,0 +1,33 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# PyInstaller 构建产物（安装包改由 GitHub Releases 分发）
+build/
+dist/
+*.spec
+
+# 绿色版打包环境（体积大，不入库；需要时按 README 自行准备 Python 3.8 + PyInstaller）
+tools/
+
+# 根目录独立 exe（5MB/个，通过 GitHub Releases 分发，不进仓库）
+/*.exe
+
+# WorkBuddy 平台发布目录（含 .dat 与 exe 副本，非 GitHub 发布内容）
+release/
+
+# 编辑器 / 系统文件
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# WorkBuddy 工作数据
+.workbuddy/
+
+# GitHub 发布用的构建脚本与临时资产目录（内容不入库）
+tools/make_gh_pages.py
+_gh_release/
