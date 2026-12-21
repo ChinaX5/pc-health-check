@@ -12,6 +12,7 @@ import json
 import os
 import platform
 import re
+import socket
 import subprocess
 from datetime import datetime
 from typing import Any
@@ -61,6 +62,8 @@ def _blank() -> dict[str, Any]:
     return {
         "platform": "",
         "platform_version": platform.version(),
+        "computer_name": "",
+        "system_type": "",
         "cpu": {"name": "", "manufacturer": "", "cores": 0, "threads": 0,
                 "mhz": 0, "arch": ""},
         "gpu": [],
@@ -68,7 +71,7 @@ def _blank() -> dict[str, Any]:
         "storage": [],
         "motherboard": {"manufacturer": "", "model": ""},
         "bios": {"manufacturer": "", "version": ""},
-        "os": {"name": "", "version": "", "build": "", "arch": ""},
+        "os": {"name": "", "version": "", "build": "", "arch": "", "display_version": ""},
         "firmware_mode": "Unknown",
         "secure_boot": None,
         "tpm": None,
@@ -177,6 +180,28 @@ $out.os = @{
     build   = [string]$os.BuildNumber
     arch    = [string]$os.OSArchitecture
 }
+
+# 设备名称（计算机名）：优先 ComputerSystem.Name，回退环境变量
+$out.computer_name = [string]$env:COMPUTERNAME
+if ($cs.Name) { $out.computer_name = [string]$cs.Name }
+
+# Windows 显示版本（如 23H2 / 24H2）：读注册表 DisplayVersion，回退 ReleaseId
+$dver = ''
+try {
+    $cv = Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction Stop
+    if ($cv.DisplayVersion) { $dver = [string]$cv.DisplayVersion }
+    elseif ($cv.ReleaseId) { $dver = [string]$cv.ReleaseId }
+} catch {}
+$out.os.display_version = $dver
+
+# 系统类型完整描述：如 "64 位操作系统, 基于 x64 的处理器"
+$sysType = ''
+$osArch = [string]$os.OSArchitecture
+$procArch = [string]$env:PROCESSOR_ARCHITECTURE
+$bit = if ($osArch -match '64') { '64 位操作系统' } elseif ($osArch -match '32') { '32 位操作系统' } else { "$osArch 操作系统" }
+$base = if ($procArch -match 'AMD64') { 'x64' } elseif ($procArch -match 'ARM64') { 'ARM64' } elseif ($procArch -match 'x86') { 'x86' } else { $procArch }
+if ($bit) { $sysType = "$bit, 基于 $base 的处理器" }
+$out.system_type = $sysType
 
 # 固件模式：SecureBoot 注册表键存在通常意味着 UEFI 固件
 $fw = 'Unknown'
@@ -295,7 +320,10 @@ def _collect_windows() -> dict[str, Any]:
         "version": str(osi.get("version") or "").strip(),
         "build": str(osi.get("build") or "").strip(),
         "arch": str(osi.get("arch") or "").strip(),
+        "display_version": str(osi.get("display_version") or "").strip(),
     }
+    hw["computer_name"] = str(data.get("computer_name") or "").strip()
+    hw["system_type"] = str(data.get("system_type") or "").strip()
     hw["firmware_mode"] = str(data.get("firmware_mode") or "Unknown")
     hw["secure_boot"] = data.get("secure_boot")
     hw["tpm"] = data.get("tpm")
@@ -415,7 +443,10 @@ def _collect_linux() -> dict[str, Any]:
         "version": _run(["uname", "-r"]),
         "build": "",
         "arch": platform.machine(),
+        "display_version": "",
     }
+    hw["computer_name"] = socket.gethostname()
+    hw["system_type"] = f"{platform.architecture()[0]} · {platform.machine()}"
 
     efi = os.path.isdir("/sys/firmware/efi")
     hw["firmware_mode"] = "UEFI" if efi else ("Legacy" if os.path.exists("/sys/class/dmi/id") else "Unknown")
@@ -505,7 +536,10 @@ def _collect_macos() -> dict[str, Any]:
         "version": pv.group(1).strip() if pv else "",
         "build": pb.group(1).strip() if pb else "",
         "arch": platform.machine(),
+        "display_version": "",
     }
+    hw["computer_name"] = socket.gethostname()
+    hw["system_type"] = f"macOS · {platform.machine()}"
 
     is_arm = _sysctl("hw.optional.arm64").strip() == "1"
     hw["firmware_mode"] = "Apple Silicon Secure Boot" if is_arm else "UEFI (T2/SIP)"

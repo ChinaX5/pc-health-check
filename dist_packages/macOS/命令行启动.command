@@ -9,4 +9,4 @@ if [ -z "$PY" ]; then
   echo "[错误] 未找到 Python 3"
   exit 1
 fi
-exec "$PY" "电脑检测助手.py"
+exec "$PY" "电脑配置检测与兼容性助手.py"

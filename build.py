@@ -2,7 +2,7 @@
 """
 build.py - 把整个应用打包成单个自包含的 Python 文件
 
-生成的「电脑检测助手.py」内嵌了界面与软件库，拷到任意装有 Python 3 的
+生成的「电脑配置检测与兼容性助手.py」内嵌了界面与软件库，拷到任意装有 Python 3 的
 电脑即可运行，无需附带其他文件。也可进一步用 PyInstaller 生成独立 exe。
 
 关键：每个源模块在独立命名空间中 exec 并注册到 sys.modules，模块间的
@@ -17,7 +17,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 # 按依赖顺序：被依赖的在前
-MODULES = ["hardware.py", "advisor.py", "qa.py", "websearch.py", "app.py"]
+MODULES = ["hardware.py", "advisor.py", "perf.py", "qa.py", "websearch.py", "app.py"]
 
 # 单文件顶层显式 import 所有标准库依赖，确保 PyInstaller 静态分析能收集到
 # （exec 字符串里的 import 对打包器不可见，必须在此声明）
@@ -46,8 +46,8 @@ def main() -> None:
 
     parts: list[str] = []
     parts.append("#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\n")
-    parts.append('"""\n电脑检测助手 - 单文件版\n硬件检测 · 系统建议 · 软件适配（问答式）\n'
-                 '生成自 build.py，请勿手动编辑。运行: python 电脑检测助手.py\n"""\n')
+    parts.append('"""\n电脑配置检测与兼容性助手 - 单文件版\n硬件检测 · 系统建议 · 软件适配（问答式）\n'
+                 '生成自 build.py，请勿手动编辑。运行: python 电脑配置检测与兼容性助手.py\n"""\n')
     parts.append(TOP_IMPORTS + "\n")
 
     # 1) 把每个模块的源码作为字符串常量嵌入
@@ -68,6 +68,7 @@ def _install(_name: str, _src: str):
 ''')
     parts.append("_hardware = _install('hardware', _hardware_src)\n")
     parts.append("_advisor = _install('advisor', _advisor_src)\n")
+    parts.append("_perf = _install('perf', _perf_src)\n")
     parts.append("_qa = _install('qa', _qa_src)\n")
     parts.append("_websearch = _install('websearch', _websearch_src)\n")
     parts.append("_app = _install('app', _app_src)\n\n")
@@ -79,7 +80,7 @@ def _install(_name: str, _src: str):
     parts.append("if __name__ == '__main__':\n    _app.main()\n")
 
     combined = "".join(parts)
-    out = BASE / "电脑检测助手.py"
+    out = BASE / "电脑配置检测与兼容性助手.py"
     out.write_text(combined, encoding="utf-8")
     print(f"已生成: {out} ({out.stat().st_size / 1024:.1f} KB)")
     # 生成后自检：编译 + 导入 + 关键函数可执行

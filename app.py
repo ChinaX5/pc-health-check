@@ -16,6 +16,7 @@ from urllib.parse import urlparse
 
 import advisor
 import hardware
+import perf
 import qa
 import websearch
 
@@ -54,6 +55,7 @@ def _build_report() -> dict:
     STATE["software_db"] = db.get("software", [])
     return {
         "hardware": hw,
+        "perf": perf.estimate(hw),
         "os": advisor.advise_default_os(hw),
         "software_count": len(db.get("software", [])),
         "db_version": db.get("version", ""),
@@ -200,7 +202,7 @@ def main() -> None:
 
     url = f"http://127.0.0.1:{port}"
     print("=" * 56)
-    print("  电脑配置检测与适配助手 v2（问答版）")
+    print("  电脑配置检测与兼容性助手 v2（问答版）")
     print(f"  已启动: {url}")
     print("  正在后台预读硬件信息…")
     print("  按 Ctrl+C 退出")

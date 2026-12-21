@@ -1,17 +1,17 @@
 @echo off
 chcp 65001 >nul
-title 电脑检测助手
+title 电脑配置检测与兼容性助手
 cd /d "%~dp0"
 
 echo ============================================================
-echo   电脑配置检测与适配助手
+echo   电脑配置检测与兼容性助手
 echo ============================================================
 echo.
 
 REM 优先运行独立 exe（无需 Python）
-if exist "电脑检测助手.exe" (
+if exist "电脑配置检测与兼容性助手.exe" (
     echo 正在启动（独立版）...
-    start "" "电脑检测助手.exe"
+    start "" "电脑配置检测与兼容性助手.exe"
     exit /b 0
 )
 
@@ -19,14 +19,14 @@ REM 退而求其次：查找 Python
 where python >nul 2>nul
 if %errorlevel%==0 (
     echo 正在启动（Python 版）...
-    python "电脑检测助手.py"
+    python "电脑配置检测与兼容性助手.py"
     exit /b 0
 )
 
 where py >nul 2>nul
 if %errorlevel%==0 (
     echo 正在启动（Python 版）...
-    py "电脑检测助手.py"
+    py "电脑配置检测与兼容性助手.py"
     exit /b 0
 )
 

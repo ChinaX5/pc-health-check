@@ -1,13 +1,13 @@
-# 电脑配置检测与适配助手（问答版）
+# 电脑配置检测与兼容性助手（问答版）
 
 拿到任意一台电脑都能用的硬件体检工具：**检测配置 → 问答式判断系统/软件能不能装**。
 
-> 命名说明：文件与程序名沿用简称「电脑检测助手」，界面与文档使用全称「电脑配置检测与适配助手」——强调本工具做的是**适配判断**（这台机器装不装得上），而不是选购选型推荐。
+> 命名说明：程序、界面、文档与可执行文件名统一为「电脑配置检测与兼容性助手」——一眼看出既能**检测硬件配置**，又能**判断系统与软件能不能装**（兼容性判断），而不是选购选型推荐。
 
 ## 一、快速开始
 
 ### Windows（推荐，无需安装任何东西）
-双击 **`电脑检测助手.exe`**（64 位）或 **`电脑检测助手_32位.exe`**（32 位，也兼容 64 位系统）→ 浏览器自动打开 → 开始提问。
+双击 **`电脑配置检测与兼容性助手.exe`**（64 位）或 **`电脑配置检测与兼容性助手_32位.exe`**（32 位，也兼容 64 位系统）→ 浏览器自动打开 → 开始提问。
 
 > 独立 exe 已内嵌界面和软件库，**不需要 Python、不需要其他文件**，拷到 U 盘带到任何 Windows 电脑都能用。支持 **Windows 7 / 10 / 11**（兼容版用 Python 3.8 打包，Win7 下检测脚本自动回退到 WMI 接口）。硬件检测与内置软件判断**完全离线可用**；联网检索为可选增强（需联网），不联网时自动降级到内置库。
 
@@ -16,12 +16,12 @@
 
 | 平台 | 下载 | 用法 |
 |---|---|---|
-| macOS | `电脑检测助手_macOS.zip` | 解压后双击「电脑检测助手.app」；也可双击「命令行启动.command」 |
-| Linux | `电脑检测助手_Linux.zip` | 解压后双击「电脑检测助手.desktop」；或双击「启动助手.sh」选"在终端运行" |
+| macOS | `电脑配置检测与兼容性助手_macOS.zip` | 解压后双击「电脑配置检测与兼容性助手.app」；也可双击「命令行启动.command」 |
+| Linux | `电脑配置检测与兼容性助手_Linux.zip` | 解压后双击「电脑配置检测与兼容性助手.desktop」；或双击「启动助手.sh」选"在终端运行" |
 
 若系统提示"来自身份不明的开发者"/"不受信任"，右键选"打开"即可（未签名的正常提示）。若双击无反应，终端执行 `chmod +x 对应脚本` 恢复执行权限。两平台都需系统自带 Python 3（绝大多数已预装）。包内「使用说明.txt」有完整步骤。
 
-源码方式（等价）：确保系统有 Python 3，运行 `chmod +x 启动_Linux_macOS.sh && ./启动_Linux_macOS.sh`，或直接 `python3 电脑检测助手.py`。
+源码方式（等价）：确保系统有 Python 3，运行 `chmod +x 启动_Linux_macOS.sh && ./启动_Linux_macOS.sh`，或直接 `python3 电脑配置检测与兼容性助手.py`。
 
 > 封装包源文件在 `dist_packages/`：macOS 为标准 `.app` bundle（含 Info.plist、launcher、icns 图标），Linux 为 `.desktop` + 启动脚本。单文件 py 完全自包含，封装只做"双击启动"这一层，不改动检测核心。
 
@@ -70,9 +70,9 @@
 
 | 文件 | 用途 |
 |---|---|
-| `电脑检测助手.exe` | **Windows 64 位独立版**，双击即用，拷走就能跑 |
-| `电脑检测助手_32位.exe` | **Windows 32 位独立版**，32 位系统专用，64 位系统也能运行 |
-| `电脑检测助手.py` | 自包含单文件源码（内嵌界面与数据库），Python 环境通用 |
+| `电脑配置检测与兼容性助手.exe` | **Windows 64 位独立版**，双击即用，拷走就能跑 |
+| `电脑配置检测与兼容性助手_32位.exe` | **Windows 32 位独立版**，32 位系统专用，64 位系统也能运行 |
+| `电脑配置检测与兼容性助手.py` | 自包含单文件源码（内嵌界面与数据库），Python 环境通用 |
 | `启动_Windows.bat` / `启动_Linux_macOS.sh` | 各平台一键启动脚本 |
 | `hardware.py` / `advisor.py` / `qa.py` / `websearch.py` / `app.py` | 模块化源码（硬件采集 / 评估 / 问答 / 联网检索 / 服务） |
 | `index.html` / `software_db.json` | 界面与软件需求库源文件 |
@@ -89,8 +89,8 @@
 | `index.html` | 落地页：功能介绍、两个下载按钮、三步上手、常见问题、二维码 |
 | `PcHealthCheck.exe` | 64 位版 exe（ASCII 名保证链接稳定，下载时自动改回中文名） |
 | `PcHealthCheck_win32.exe` | 32 位版 exe（兼容 32 位 Win7 及 64 位系统） |
-| `PcHealthCheck_macOS.dat` | macOS 封装包（实际是 zip，因平台禁 .zip 用 .dat；下载时保存为 `电脑检测助手_macOS.zip`） |
-| `PcHealthCheck_Linux.dat` | Linux 封装包（同上，保存为 `电脑检测助手_Linux.zip`） |
+| `PcHealthCheck_macOS.dat` | macOS 封装包（实际是 zip，因平台禁 .zip 用 .dat；下载时保存为 `电脑配置检测与兼容性助手_macOS.zip`） |
+| `PcHealthCheck_Linux.dat` | Linux 封装包（同上，保存为 `电脑配置检测与兼容性助手_Linux.zip`） |
 | `preview.png` / `qr.png` | 界面预览图 / 公众号二维码 |
 
 **更新线上版本的流程**（改了程序后）：
@@ -98,13 +98,13 @@
 ```bash
 python build.py
 # 64 位兼容版（tools\py38 为随项目附带的 Python 3.8 打包环境）
-tools\py38\python.exe -m PyInstaller --onefile --name "电脑检测助手_兼容版" --clean --noconfirm "电脑检测助手.py"
-copy dist\电脑检测助手_兼容版.exe 电脑检测助手.exe
-copy 电脑检测助手.exe release\PcHealthCheck.exe
+tools\py38\python.exe -m PyInstaller --onefile --icon="电脑配置检测与兼容性助手.ico" --name "电脑配置检测与兼容性助手" --clean --noconfirm "电脑配置检测与兼容性助手.py"
+copy dist\电脑配置检测与兼容性助手.exe 电脑配置检测与兼容性助手.exe
+copy 电脑配置检测与兼容性助手.exe release\PcHealthCheck.exe
 # 32 位兼容版
-tools\py38-32\python.exe -m PyInstaller --onefile --name "电脑检测助手_Win32兼容版" --clean --noconfirm "电脑检测助手.py"
-copy dist\电脑检测助手_Win32兼容版.exe 电脑检测助手_32位.exe
-copy 电脑检测助手_32位.exe release\PcHealthCheck_win32.exe
+tools\py38-32\python.exe -m PyInstaller --onefile --icon="电脑配置检测与兼容性助手.ico" --name "电脑配置检测与兼容性助手_32位" --clean --noconfirm "电脑配置检测与兼容性助手.py"
+copy dist\电脑配置检测与兼容性助手_32位.exe 电脑配置检测与兼容性助手_32位.exe
+copy 电脑配置检测与兼容性助手_32位.exe release\PcHealthCheck_win32.exe
 ```
 
 **必须用 Python 3.8 + PyInstaller 5.13.2 打包**：Python 3.9 起官方放弃 Win7，较新的 python3xx.dll 会调用 Win7 / 早期 Win10 缺失的系统 API（报错 `api-ms-win-core-path-l1-1-0.dll` 或 `PssQuerySnapshot`）。`tools/` 下已备好两个绿色版打包环境与 pip 组件。

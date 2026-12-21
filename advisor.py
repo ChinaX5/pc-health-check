@@ -24,7 +24,14 @@ def _num(v: Any, d: float = 0.0) -> float:
 
 def _ck(label: str, required: str, actual: str, ok: Any,
         level: str = "required") -> dict[str, Any]:
-    """构造一条检查记录。ok 为 None 表示无法确认。"""
+    """构造一条检查记录。ok 为 None 表示无法确认。
+
+    level:
+      required    - 硬件能力硬指标，不满足即判不兼容
+      recommended - 推荐项，仅影响评分
+      setup       - BIOS/UEFI 设置项（如 Secure Boot、TPM），可在固件中开启，
+                    属于安装前提醒，不参与兼容性判定与评分
+    """
     return {"label": label, "required": required, "actual": actual,
             "ok": (None if ok is None else bool(ok)), "level": level}
 
@@ -32,10 +39,12 @@ def _ck(label: str, required: str, actual: str, ok: Any,
 def _evaluate(checks: list[dict[str, Any]]) -> tuple[str, int]:
     """根据检查项计算 verdict 与分数。
 
-    返回 verdict: pass / marginal / fail
+    返回 verdict: pass / marginal / fail。
+    setup 级（BIOS 设置项）不参与判定与评分——它是可开启的设置，不代表硬件不支持。
     """
     req = [c for c in checks if c["level"] == "required"]
     rec = [c for c in checks if c["level"] == "recommended"]
+    # setup 级仅作提醒，故意不计入 req/rec
     failed = [c for c in req if c["ok"] is False]
     unknown = [c for c in req if c["ok"] is None]
     if failed:
@@ -161,11 +170,11 @@ def _os_win11(hw: dict[str, Any]) -> dict[str, Any]:
             _max_disk_gb(hw) >= 64),
         _ck("固件为 UEFI", "UEFI", fw,
             True if "UEFI" in fw else (None if fw == "Unknown" else False)),
-        _ck("安全启动", "已启用",
-            {True: "已启用", False: "未启用", None: "未知"}[sb], sb),
-        _ck("TPM 2.0", "版本 2.0",
-            ("已检测到 " + tpmv) if tpm else ("未检测到" if tpm is False else "未知"),
-            tpm_ok),
+        _ck("安全启动", "安装前开启",
+            {True: "已启用", False: "未启用（可在 BIOS 开启）", None: "未知"}[sb], sb, "setup"),
+        _ck("TPM 2.0", "安装前开启",
+            ("已检测到 " + tpmv) if tpm else ("未检测到（可在 BIOS 开启）" if tpm is False else "未知"),
+            tpm_ok, "setup"),
         _ck("显卡支持 DirectX 12", "DX12 / WDDM 2.0", dx_desc, dx_ok),
         _ck("显示器", "≥720p", res_desc, res_ok, "recommended"),
     ]
@@ -194,12 +203,12 @@ def _os_win10(hw: dict[str, Any]) -> dict[str, Any]:
             ", ".join(g.get("name", "") for g in hw.get("gpu", [])) or "未识别",
             bool(hw.get("gpu"))),
     ]
-    verdict, score = _evaluate(checks)
+    hw_verdict, score = _evaluate(checks)  # verdict 只反映硬件能力
     notes = ["微软已于 2025-10-14 结束 Windows 10 支持；ESU 最长延至 2027-10-12，长期使用建议升级 Windows 11。"]
-    if verdict == "pass":
-        verdict = "marginal"  # 硬件够，但已停止支持
+    # 安装建议独立于硬件能力：硬件够但官方已停止支持 → eol（不建议新装）
+    advice = "eol" if hw_verdict == "pass" else hw_verdict
     return _os_result("win10", "Windows 10（已停止支持）", "Windows",
-                      checks, verdict, min(score, 62), notes)
+                      checks, hw_verdict, score, notes, advice)
 
 
 def _linux_os(os_id: str, name: str, ram: float, cores: int, disk: float,
@@ -244,9 +253,15 @@ def _os_macos(hw: dict[str, Any]) -> dict[str, Any]:
 
 
 def _os_result(os_id: str, name: str, category: str, checks: list[dict[str, Any]],
-               verdict: str, score: int, notes: list[str]) -> dict[str, Any]:
+               verdict: str, score: int, notes: list[str],
+               advice: str | None = None) -> dict[str, Any]:
+    """verdict = 纯硬件能力结论；advice = 综合安装建议（含官方支持政策）。
+
+    无政策限制的系统 advice 默认等于 verdict；官方停止支持的系统用 advice 单独表达，
+    这样"硬件能力"与"是否建议安装"两个维度互不污染、各自成立。
+    """
     return {"id": os_id, "name": name, "category": category, "verdict": verdict,
-            "score": int(score), "checks": checks, "notes": notes}
+            "advice": advice or verdict, "score": int(score), "checks": checks, "notes": notes}
 
 
 def advise_os(hw: dict[str, Any]) -> list[dict[str, Any]]:

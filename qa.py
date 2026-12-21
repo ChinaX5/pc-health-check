@@ -205,9 +205,10 @@ def _match_software(text: str, db: list[dict[str, Any]]) -> dict[str, Any] | Non
 # ============================================================
 
 VERDICT_TEXT = {
-    "pass": ("✅ 可以安装", "当前硬件满足要求，可以放心安装使用。"),
-    "marginal": ("⚠️ 基本可用", "能装上并运行，但部分条件未达推荐值，体验可能打折。"),
-    "fail": ("❌ 不建议安装", "当前硬件不满足关键要求，安装后很可能无法正常运行。"),
+    "pass": ("✅ 推荐安装", "当前硬件满足要求，可以放心安装使用。"),
+    "marginal": ("⚠️ 谨慎安装", "能装上并运行，但部分条件未达推荐值，体验可能打折。"),
+    "fail": ("❌ 不满足", "当前硬件不满足关键要求，安装后很可能无法正常运行。"),
+    "eol": ("⚠️ 不建议新装", "硬件满足要求，但官方已停止支持，不建议作为新系统安装。"),
 }
 
 
@@ -229,8 +230,7 @@ def _suggestions(checks: list[dict[str, Any]], notes: list[str]) -> list[str]:
     """针对不满足项给出具体建议。"""
     tips: list[str] = []
     label_map = {
-        "安全启动": "在 BIOS/UEFI 中开启 Secure Boot（安全启动）后重试。",
-        "TPM 2.0": "在 BIOS/UEFI 中开启 PTT（Intel）或 fTPM（AMD）即可满足 TPM 2.0。",
+        # 安全启动/TPM 是 BIOS 设置项，提醒由 notes 统一提供，避免重复
         "固件为 UEFI": "需将磁盘转换为 GPT 并以 UEFI 模式重新安装系统。",
         "CPU 在支持列表内": "该 CPU 不在官方支持列表，可考虑 ESU 延期方案或更换硬件。",
         "内存": "建议加装内存条至要求容量。",
@@ -256,7 +256,10 @@ def _suggestions(checks: list[dict[str, Any]], notes: list[str]) -> list[str]:
 def _format_answer(title: str, result: dict[str, Any], kind: str,
                    hardware: dict[str, Any] | None = None) -> dict[str, Any]:
     verdict = result.get("verdict", "marginal")
-    headline, base = VERDICT_TEXT.get(verdict, VERDICT_TEXT["marginal"])
+    # 系统建议：安装建议(advice)优先于硬件能力(verdict)，避免"硬件满足却说基本可用"
+    advice = result.get("advice")
+    show_verdict = advice if advice else verdict
+    headline, base = VERDICT_TEXT.get(show_verdict, VERDICT_TEXT["marginal"])
     checks = result.get("checks", [])
     notes = result.get("notes", [])
     failed = [c for c in checks if c["level"] == "required" and c["ok"] is False]
@@ -272,7 +275,7 @@ def _format_answer(title: str, result: dict[str, Any], kind: str,
     return {
         "kind": kind,
         "title": title,
-        "verdict": verdict,
+        "verdict": show_verdict,  # 问答徽章与结论一致用"安装建议"
         "score": result.get("score", 0),
         "summary": summary,
         "blockers": hardware_lines,
