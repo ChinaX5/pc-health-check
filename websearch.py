@@ -296,7 +296,10 @@ def assess(name: str, hardware: dict[str, Any], want_recommended_detail: bool = 
         r["verdict"] = ev.get("verdict", "unknown")
         r["score"] = ev.get("score", 0)
         r["checks"] = ev.get("checks", [])
-        headline = {"pass": "✅ 满足要求", "marginal": "⚠️ 基本满足",
+        r["tiers"] = ev.get("tiers")
+        r["rec_gaps"] = ev.get("rec_gaps", [])
+        headline = {"pass": "✅ 满足推荐配置", "baseline": "✅ 满足最低要求",
+                    "marginal": "⚠️ 基本满足",
                     "fail": "❌ 不满足要求"}.get(r["verdict"], "❓ 无法判断")
         req = r["requirements"]["min"]
         parts = []
