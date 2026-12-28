@@ -1,318 +1,2398 @@
 {
-  "version": "2.0",
-  "updated": "2026-12-12",
+  "version": "2.1",
+  "updated": "2026-12-28",
   "disclaimer": "内置需求为常见版本的参考门槛，具体请以软件官网最新要求为准；可自行添加或修改。问到未收录的软件时会自动联网检索。",
   "software": [
-    {"id":"chrome","name":"Google Chrome","category":"浏览器","desc":"网页浏览器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":[]},
-    {"id":"edge","name":"Microsoft Edge","category":"浏览器","desc":"系统自带浏览器",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"firefox","name":"Firefox","category":"浏览器","desc":"开源浏览器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"brave","name":"Brave 浏览器","category":"浏览器","desc":"注重隐私的浏览器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"opera","name":"Opera 浏览器","category":"浏览器","desc":"带内置 VPN 的浏览器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-
-    {"id":"office","name":"Microsoft Office / Microsoft 365","category":"办公","desc":"Word/Excel/PPT 等办公套件",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":2.0,"ram_gb":4,"storage_gb":10},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":["Office 2016/2019 支持已结束，建议使用 Microsoft 365 或 Office 2024。"]},
-    {"id":"wps","name":"WPS Office","category":"办公","desc":"国产办公套件",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":5},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"libreoffice","name":"LibreOffice","category":"办公","desc":"免费开源办公套件",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":5},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"notion","name":"Notion","category":"办公","desc":"笔记与知识管理",
-     "min":{"os":["any"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"obsidian","name":"Obsidian","category":"办公","desc":"本地 Markdown 双链笔记",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"飞书","name":"飞书 Feishu","category":"办公","desc":"企业协作办公平台",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":4},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"企业微信","name":"企业微信","category":"办公","desc":"企业沟通协作",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":4},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"石墨文档","name":"石墨文档","category":"办公","desc":"在线协作文档",
-     "min":{"os":["any"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"acrobat","name":"Adobe Acrobat Reader","category":"办公","desc":"PDF 阅读器",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-
-    {"id":"wechat","name":"微信电脑版","category":"通讯","desc":"即时通讯",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"qq","name":"QQ","category":"通讯","desc":"即时通讯",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"dingtalk","name":"钉钉","category":"通讯","desc":"企业协作与会议",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"tmeet","name":"腾讯会议","category":"通讯","desc":"视频会议客户端",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":[]},
-    {"id":"zoom","name":"Zoom","category":"通讯","desc":"视频会议",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"slack","name":"Slack","category":"通讯","desc":"团队沟通",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"discord","name":"Discord","category":"通讯","desc":"社区语音文字聊天",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"telegram","name":"Telegram Desktop","category":"通讯","desc":"即时通讯",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8} ,"notes":[]},
-
-    {"id":"vscode","name":"Visual Studio Code","category":"开发","desc":"轻量代码编辑器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":[]},
-    {"id":"idea","name":"IntelliJ IDEA","category":"开发","desc":"Java/多语言 IDE",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["大型项目建议 16GB 内存 + SSD。"]},
-    {"id":"pycharm","name":"PyCharm","category":"开发","desc":"Python IDE",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":[]},
-    {"id":"webstorm","name":"WebStorm","category":"开发","desc":"前端 JavaScript IDE",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":[]},
-    {"id":"visualstudio","name":"Visual Studio 2022","category":"开发","desc":"微软集成开发环境",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["完整安装建议 16GB 内存、SSD，预留 50GB 以上空间。"]},
-    {"id":"eclipse","name":"Eclipse IDE","category":"开发","desc":"Java 开发环境",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":5},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":[]},
-    {"id":"sublime","name":"Sublime Text","category":"开发","desc":"轻量文本编辑器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":1},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"vim","name":"Vim / Neovim","category":"开发","desc":"终端文本编辑器",
-     "min":{"os":["any"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":1,"storage_gb":1},
-     "recommended":{"ram_gb":2},"notes":[]},
-    {"id":"git","name":"Git","category":"开发","desc":"版本控制工具",
-     "min":{"os":["any"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":1},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"githubdesktop","name":"GitHub Desktop","category":"开发","desc":"图形化 Git 客户端",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"sourcetree","name":"Sourcetree","category":"开发","desc":"图形化 Git 客户端",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"docker","name":"Docker Desktop","category":"开发","desc":"容器开发环境",
-     "min":{"os":["Windows 11","Windows 10","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["Windows 上需开启 Hyper-V/WSL2 与 CPU 虚拟化（VT-x/AMD-V）。"]},
-    {"id":"wsl2","name":"WSL2","category":"开发","desc":"Windows 子系统 for Linux",
-     "min":{"os":["Windows 11","Windows 10"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["需在 BIOS 开启 CPU 虚拟化，并在 Windows 功能中启用 WSL。"]},
-    {"id":"androidstudio","name":"Android Studio","category":"开发","desc":"安卓应用开发 IDE",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["模拟器还需要 CPU 虚拟化支持，建议 16GB 内存。"]},
-    {"id":"xcode","name":"Xcode","category":"开发","desc":"macOS/iOS 开发 IDE",
-     "min":{"os":["macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":40,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["仅 macOS 可用，建议预留 40GB 以上空间。"]},
-    {"id":"postman","name":"Postman","category":"开发","desc":"API 调试工具",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"navicat","name":"Navicat","category":"开发","desc":"数据库管理工具",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"dbeaver","name":"DBeaver","category":"开发","desc":"通用数据库工具",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"nodejs","name":"Node.js","category":"开发","desc":"JavaScript 运行时",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":2},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"python","name":"Python","category":"开发","desc":"Python 解释器",
-     "min":{"os":["any"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":1},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"go","name":"Go 语言","category":"开发","desc":"Go 编程语言工具链",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":5},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"unity","name":"Unity","category":"开发","desc":"游戏引擎",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["大型项目与渲染建议 32GB 内存 + SSD。"]},
-    {"id":"unreal","name":"Unreal Engine 5","category":"开发","desc":"3A 游戏引擎",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":6,"cpu_ghz":2.5,"ram_gb":16,"vram_gb":4,"gpu_required":true,"storage_gb":100,"ssd":true},
-     "recommended":{"ram_gb":32,"cpu_cores":8},"notes":["UE5 对显卡和内存要求高，需支持 DirectX 11/12 的独立显卡，建议 32GB 内存 + NVMe SSD。"]},
-
-    {"id":"photoshop","name":"Adobe Photoshop","category":"设计","desc":"图像编辑",
-     "min":{"os":["Windows 11","Windows 10","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":1,"gpu_required":true,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["基础功能 1GB 显存即可运行；处理超大画布建议 2GB 以上独立显存。"]},
-    {"id":"illustrator","name":"Adobe Illustrator","category":"设计","desc":"矢量绘图",
-     "min":{"os":["Windows 11","Windows 10","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16},"notes":[]},
-    {"id":"premiere","name":"Adobe Premiere Pro","category":"设计","desc":"视频剪辑",
-     "min":{"os":["Windows 11","Windows 10","macOS"],"cpu_cores":6,"cpu_ghz":2.0,"ram_gb":16,"vram_gb":4,"gpu_required":true,"storage_gb":50,"ssd":true},
-     "recommended":{"ram_gb":32,"cpu_cores":8},"notes":["4K 剪辑建议 32GB 内存 + 独立显卡 + NVMe SSD。"]},
-    {"id":"aftereffects","name":"Adobe After Effects","category":"设计","desc":"影视特效合成",
-     "min":{"os":["Windows 11","Windows 10","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":16,"vram_gb":2,"storage_gb":50,"ssd":true},
-     "recommended":{"ram_gb":32,"cpu_cores":8},"notes":["特效渲染吃内存与显卡，建议 32GB 内存 + 独立显卡。"]},
-    {"id":"lightroom","name":"Adobe Lightroom","category":"设计","desc":"照片后期处理",
-     "min":{"os":["Windows 11","Windows 10","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":[]},
-    {"id":"davinci","name":"DaVinci Resolve","category":"设计","desc":"专业调色与剪辑",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":2,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["GPU 加速剪辑/调色建议 8GB 以上显存的独立显卡。"]},
-    {"id":"blender","name":"Blender","category":"设计","desc":"3D 建模与渲染",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["GPU 渲染需 NVIDIA CUDA / AMD HIP / Apple Metal 支持。"]},
-    {"id":"cinema4d","name":"Cinema 4D","category":"设计","desc":"3D 动画与渲染",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":2,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":[]},
-    {"id":"maya","name":"Autodesk Maya","category":"设计","desc":"三维动画制作",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":2,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["复杂场景建议 32GB 内存 + 独立显卡。"]},
-    {"id":"3dsmax","name":"3ds Max","category":"设计","desc":"三维建模与渲染",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":2,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["仅 Windows；需支持 Shader Model 5 的显卡。"]},
-    {"id":"solidworks","name":"SolidWorks","category":"设计","desc":"三维机械 CAD",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":2,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["仅 Windows；建议独立显卡并通过官方认证测试。"]},
-    {"id":"sketchup","name":"SketchUp","category":"设计","desc":"建筑 3D 建模",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":1,"storage_gb":10},
-     "recommended":{"ram_gb":16},"notes":[]},
-    {"id":"coreldraw","name":"CorelDRAW","category":"设计","desc":"矢量图形设计",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":16},"notes":[]},
-    {"id":"figma","name":"Figma 桌面版","category":"设计","desc":"协作 UI 设计",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"sketch","name":"Sketch","category":"设计","desc":"macOS 界面设计工具",
-     "min":{"os":["macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":16},"notes":["仅 macOS 可用。"]},
-    {"id":"canva","name":"Canva 桌面版","category":"设计","desc":"在线图形设计",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"autocad","name":"AutoCAD（含 CAD 工具集）","category":"设计","desc":"AutoCAD 2024/2025/2026 计算机辅助设计",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.5,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":32,"cpu_cores":8},
-     "notes":["官方最低要求：64位系统、2.5GHz 以上（8 逻辑核）、8GB 内存、10GB 磁盘、1920×1080。",
-              "官方推荐：3GHz+ 处理器、32GB 内存、8GB 独立显存（DirectX 12）、SSD。",
-              "2D 制图核显/共享显存也可运行；大型图纸、点云与 3D 建模建议 32GB 内存 + 独立显卡。",
-              "不支持 ARM 架构处理器（如骁龙 Windows）；Apple Silicon Mac 可用原生版本。"]},
-
-    {"id":"ollama","name":"Ollama（本地大模型）","category":"AI","desc":"本地运行大语言模型",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["7B 模型约需 8GB 内存；13B+ 建议 16GB 以上，GPU 可显著加速。"]},
-    {"id":"lmstudio","name":"LM Studio","category":"AI","desc":"本地大模型桌面工具",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20},
-     "recommended":{"ram_gb":16},"notes":["模型文件体积大，建议预留充足磁盘空间。"]},
-    {"id":"sdwebui","name":"Stable Diffusion WebUI","category":"AI","desc":"AI 绘图",
-     "min":{"os":["Windows 10","Windows 11","Linux"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":4,"gpu_required":true,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["推荐 NVIDIA 显卡 6GB+ 显存；纯 CPU 生成极慢。"]},
-    {"id":"comfyui","name":"ComfyUI","category":"AI","desc":"节点式 AI 绘图工作流",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"vram_gb":4,"gpu_required":true,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":16,"vram_gb":8},"notes":["建议 NVIDIA 显卡 6GB+ 显存。"]},
-    {"id":"chatgpt","name":"ChatGPT 桌面版","category":"AI","desc":"OpenAI 官方客户端",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":["主要计算在云端，本地要求低，需联网。"]},
-    {"id":"copilot","name":"Microsoft Copilot","category":"AI","desc":"微软 AI 助手",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":["云端智能助手，本地要求低，需联网。"]},
-
-    {"id":"vmware","name":"VMware Workstation","category":"虚拟机","desc":"桌面虚拟化",
-     "min":{"os":["Windows 10","Windows 11","Linux"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["需 CPU 虚拟化支持；每个虚拟机还需单独分配内存与磁盘。"]},
-    {"id":"virtualbox","name":"VirtualBox","category":"虚拟机","desc":"开源虚拟化",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":2.0,"ram_gb":4,"storage_gb":20},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":["需 CPU 虚拟化支持。"]},
-    {"id":"hyperv","name":"Hyper-V","category":"虚拟机","desc":"Windows 内置虚拟化",
-     "min":{"os":["Windows 11","Windows 10"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":30},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["仅 Windows 专业版/企业版；需 CPU 虚拟化与二级地址转换（SLAT）。"]},
-    {"id":"parallels","name":"Parallels Desktop","category":"虚拟机","desc":"macOS 虚拟化",
-     "min":{"os":["macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":30},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["仅 macOS 可用，可运行 Windows/Linux 虚拟机。"]},
-
-    {"id":"steam","name":"Steam 客户端","category":"娱乐","desc":"游戏平台",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":15},
-     "recommended":{"ram_gb":8,"cpu_cores":4},"notes":["客户端门槛低，具体游戏要求差异极大，请查看单款游戏说明。"]},
-    {"id":"epic","name":"Epic Games Launcher","category":"娱乐","desc":"游戏平台",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":10},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"wegame","name":"WeGame","category":"娱乐","desc":"腾讯游戏平台",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":10},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"qqmusic","name":"QQ音乐 / 网易云音乐","category":"娱乐","desc":"在线音乐",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"spotify","name":"Spotify","category":"娱乐","desc":"在线音乐",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"vlc","name":"VLC 播放器","category":"娱乐","desc":"万能音视频播放器",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":2},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"potplayer","name":"PotPlayer","category":"娱乐","desc":"高清视频播放器",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":2},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"obs","name":"OBS Studio","category":"娱乐","desc":"直播与录屏",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["游戏直播建议 16GB 内存 + 独立显卡，开播前先测试性能。"]},
-    {"id":"剪映","name":"剪映专业版 CapCut","category":"设计","desc":"短视频剪辑",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":10},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["4K 多轨剪辑建议 16GB 内存 + 独立显卡 + SSD。"]},
-
-    {"id":"7zip","name":"7-Zip","category":"工具","desc":"压缩解压",
-     "min":{"os":["Windows 10","Windows 11","Linux"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":1,"storage_gb":1},
-     "recommended":{"ram_gb":2},"notes":[]},
-    {"id":"bandizip","name":"Bandizip","category":"工具","desc":"压缩解压",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":1},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"everything","name":"Everything","category":"工具","desc":"极速文件搜索",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":1,"storage_gb":1},
-     "recommended":{"ram_gb":2},"notes":[]},
-    {"id":"notepadpp","name":"Notepad++","category":"工具","desc":"文本编辑器",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":1,"storage_gb":1},
-     "recommended":{"ram_gb":2},"notes":[]},
-    {"id":"screenshot","name":"Snipaste","category":"工具","desc":"截图与贴图工具",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":1,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":1},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"utorrent","name":"qBittorrent","category":"工具","desc":"BT 下载工具",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":2},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"teamviewer","name":"TeamViewer","category":"工具","desc":"远程控制",
-     "min":{"os":["Windows 10","Windows 11","macOS","Linux"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"toDesk","name":"ToDesk","category":"工具","desc":"国产远程控制",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-
-    {"id":"360","name":"360 安全卫士","category":"安全","desc":"安全防护软件",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":4},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"火绒","name":"火绒安全软件","category":"安全","desc":"轻量安全防护",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":2,"storage_gb":2},
-     "recommended":{"ram_gb":4},"notes":[]},
-    {"id":"defender","name":"Microsoft Defender","category":"安全","desc":"Windows 内置杀毒",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":["系统内置，无需单独安装。"]},
-    {"id":"bitdefender","name":"Bitdefender","category":"安全","desc":"杀毒软件",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":4},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"bitwarden","name":"密码管理器（Bitwarden）","category":"安全","desc":"开源密码管理",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":2,"cpu_ghz":1.0,"ram_gb":4,"storage_gb":2},
-     "recommended":{"ram_gb":8},"notes":[]},
-
-    {"id":"matlab","name":"MATLAB","category":"教育科研","desc":"科学计算与仿真",
-     "min":{"os":["Windows 10","Windows 11","Linux","macOS"],"cpu_cores":4,"cpu_ghz":2.0,"ram_gb":8,"storage_gb":20,"ssd":true},
-     "recommended":{"ram_gb":16,"cpu_cores":8},"notes":["大型仿真建议 32GB 内存 + SSD。"]},
-    {"id":"spss","name":"IBM SPSS Statistics","category":"教育科研","desc":"统计分析软件",
-     "min":{"os":["Windows 10","Windows 11","macOS"],"cpu_cores":2,"cpu_ghz":2.0,"ram_gb":4,"storage_gb":10},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"origin","name":"OriginLab","category":"教育科研","desc":"科学绘图与数据分析",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":2,"cpu_ghz":2.0,"ram_gb":4,"storage_gb":10},
-     "recommended":{"ram_gb":8},"notes":[]},
-    {"id":"ansys","name":"ANSYS","category":"教育科研","desc":"工程仿真",
-     "min":{"os":["Windows 10","Windows 11","Linux"],"cpu_cores":4,"cpu_ghz":2.5,"ram_gb":16,"storage_gb":40,"ssd":true},
-     "recommended":{"ram_gb":32,"cpu_cores":8},"notes":["有限元仿真吃内存与 CPU，建议 32GB 以上内存 + 多核 CPU + SSD。"]},
-    {"id":"revit","name":"Autodesk Revit","category":"教育科研","desc":"建筑信息模型 BIM",
-     "min":{"os":["Windows 10","Windows 11"],"cpu_cores":4,"cpu_ghz":2.5,"ram_gb":16,"storage_gb":30,"ssd":true},
-     "recommended":{"ram_gb":32,"cpu_cores":8},"notes":["大型模型建议 32GB 内存 + SSD + 独立显卡。"]}
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "浏览器",
+      "desc": "网页浏览器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "category": "浏览器",
+      "desc": "系统自带浏览器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "firefox",
+      "name": "Firefox",
+      "category": "浏览器",
+      "desc": "开源浏览器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "brave",
+      "name": "Brave 浏览器",
+      "category": "浏览器",
+      "desc": "注重隐私的浏览器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "opera",
+      "name": "Opera 浏览器",
+      "category": "浏览器",
+      "desc": "带内置 VPN 的浏览器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "office",
+      "name": "Microsoft Office / Microsoft 365",
+      "category": "办公",
+      "desc": "Word/Excel/PPT 等办公套件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 2.0,
+        "ram_gb": 4,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": [
+        "Office 2016/2019 支持已结束，建议使用 Microsoft 365 或 Office 2024。"
+      ]
+    },
+    {
+      "id": "wps",
+      "name": "WPS Office",
+      "category": "办公",
+      "desc": "国产办公套件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 5
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "category": "办公",
+      "desc": "免费开源办公套件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 5
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "category": "办公",
+      "desc": "笔记与知识管理",
+      "min": {
+        "os": [
+          "any"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "category": "办公",
+      "desc": "本地 Markdown 双链笔记",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "飞书",
+      "name": "飞书 Feishu",
+      "category": "办公",
+      "desc": "企业协作办公平台",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 4
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "企业微信",
+      "name": "企业微信",
+      "category": "办公",
+      "desc": "企业沟通协作",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 4
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "石墨文档",
+      "name": "石墨文档",
+      "category": "办公",
+      "desc": "在线协作文档",
+      "min": {
+        "os": [
+          "any"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "acrobat",
+      "name": "Adobe Acrobat Reader",
+      "category": "办公",
+      "desc": "PDF 阅读器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "wechat",
+      "name": "微信电脑版",
+      "category": "通讯",
+      "desc": "即时通讯",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "qq",
+      "name": "QQ",
+      "category": "通讯",
+      "desc": "即时通讯",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "dingtalk",
+      "name": "钉钉",
+      "category": "通讯",
+      "desc": "企业协作与会议",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "tmeet",
+      "name": "腾讯会议",
+      "category": "通讯",
+      "desc": "视频会议客户端",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "category": "通讯",
+      "desc": "视频会议",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "通讯",
+      "desc": "团队沟通",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "category": "通讯",
+      "desc": "社区语音文字聊天",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Desktop",
+      "category": "通讯",
+      "desc": "即时通讯",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "vscode",
+      "name": "Visual Studio Code",
+      "category": "开发",
+      "desc": "轻量代码编辑器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "idea",
+      "name": "IntelliJ IDEA",
+      "category": "开发",
+      "desc": "Java/多语言 IDE",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "大型项目建议 16GB 内存 + SSD。"
+      ],
+      "tiers": {
+        "good": "中大型 Java/多模块项目：16GB 内存 + 8 核较流畅。",
+        "usable": "中小型项目可正常开发；索引构建与大项目调试会慢。",
+        "heavy": "超大型单体项目 + Docker + 数据库同开建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "pycharm",
+      "name": "PyCharm",
+      "category": "开发",
+      "desc": "Python IDE",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [],
+      "tiers": {
+        "good": "常规 Python 开发与调试：16GB 内存 + 8 核较流畅。",
+        "usable": "脚本与小型项目可正常开发；大型数据科学项目会慢。",
+        "heavy": "大型代码库 + 科学计算 + 本地模型联调建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "webstorm",
+      "name": "WebStorm",
+      "category": "开发",
+      "desc": "前端 JavaScript IDE",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "visualstudio",
+      "name": "Visual Studio 2022",
+      "category": "开发",
+      "desc": "微软集成开发环境",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "完整安装建议 16GB 内存、SSD，预留 50GB 以上空间。"
+      ],
+      "tiers": {
+        "good": "中大型 C++/C# 解决方案：16GB 内存 + 8 核较合适。",
+        "usable": "常规项目开发与编译可用；大型解决方案编译耗时较长。",
+        "heavy": "超大型代码库 + 容器/模拟器联调建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse IDE",
+      "category": "开发",
+      "desc": "Java 开发环境",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 5
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "sublime",
+      "name": "Sublime Text",
+      "category": "开发",
+      "desc": "轻量文本编辑器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "vim",
+      "name": "Vim / Neovim",
+      "category": "开发",
+      "desc": "终端文本编辑器",
+      "min": {
+        "os": [
+          "any"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 1,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "开发",
+      "desc": "版本控制工具",
+      "min": {
+        "os": [
+          "any"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "githubdesktop",
+      "name": "GitHub Desktop",
+      "category": "开发",
+      "desc": "图形化 Git 客户端",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "sourcetree",
+      "name": "Sourcetree",
+      "category": "开发",
+      "desc": "图形化 Git 客户端",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "docker",
+      "name": "Docker Desktop",
+      "category": "开发",
+      "desc": "容器开发环境",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "Windows 上需开启 Hyper-V/WSL2 与 CPU 虚拟化（VT-x/AMD-V）。"
+      ],
+      "tiers": {
+        "good": "同时运行多个容器与本地构建：16GB 内存 + 8 核体验较好。",
+        "usable": "运行 1–2 个轻量容器没问题；内存紧张时建议给容器设内存上限。",
+        "heavy": "多容器 + 数据库 + 本地大模型同时跑，建议 16GB+ 内存、8 核，并配合 WSL2 内存限制。"
+      }
+    },
+    {
+      "id": "wsl2",
+      "name": "WSL2",
+      "category": "开发",
+      "desc": "Windows 子系统 for Linux",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "需在 BIOS 开启 CPU 虚拟化，并在 Windows 功能中启用 WSL。"
+      ],
+      "tiers": {
+        "good": "常规 Linux 开发、编译与容器：16GB 内存 + 8 核较流畅。",
+        "usable": "轻量命令行与脚本开发可用；内存不足时建议限制 WSL2 分配内存。",
+        "heavy": "大型编译、本地大模型或多服务联调建议 16GB+ 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "androidstudio",
+      "name": "Android Studio",
+      "category": "开发",
+      "desc": "安卓应用开发 IDE",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "模拟器还需要 CPU 虚拟化支持，建议 16GB 内存。"
+      ],
+      "tiers": {
+        "good": "常规 App 开发与模拟器调试：16GB 内存 + 8 核较流畅。",
+        "usable": "编译与基础模拟器可运行；模拟器建议分配 2–4GB 内存。",
+        "heavy": "多模拟器 + Gradle 大项目 + Kotlin 编译建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode",
+      "category": "开发",
+      "desc": "macOS/iOS 开发 IDE",
+      "min": {
+        "os": [
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 40,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "仅 macOS 可用，建议预留 40GB 以上空间。"
+      ]
+    },
+    {
+      "id": "postman",
+      "name": "Postman",
+      "category": "开发",
+      "desc": "API 调试工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "navicat",
+      "name": "Navicat",
+      "category": "开发",
+      "desc": "数据库管理工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "dbeaver",
+      "name": "DBeaver",
+      "category": "开发",
+      "desc": "通用数据库工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "开发",
+      "desc": "JavaScript 运行时",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "开发",
+      "desc": "Python 解释器",
+      "min": {
+        "os": [
+          "any"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "go",
+      "name": "Go 语言",
+      "category": "开发",
+      "desc": "Go 编程语言工具链",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 5
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "category": "开发",
+      "desc": "游戏引擎",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "大型项目与渲染建议 32GB 内存 + SSD。"
+      ],
+      "tiers": {
+        "good": "2D / 轻量 3D 项目开发与预览：16GB 内存 + 8 核较流畅。",
+        "usable": "小型项目可正常开发；大型场景编译与烘焙会慢。",
+        "heavy": "大型 3D 项目、URP/HDRP 高画质与多平台打包建议 32GB 内存与独立显卡。"
+      }
+    },
+    {
+      "id": "unreal",
+      "name": "Unreal Engine 5",
+      "category": "开发",
+      "desc": "3A 游戏引擎",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 6,
+        "cpu_ghz": 2.5,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "gpu_required": true,
+        "storage_gb": 100,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "UE5 对显卡和内存要求高，需支持 DirectX 11/12 的独立显卡，建议 32GB 内存 + NVMe SSD。"
+      ],
+      "tiers": {
+        "good": "中小型场景编辑与 1080p 预览：32GB 内存 + 8 核 + 独显较合适。",
+        "usable": "基础场景搭建可运行；着色器编译与光照烘焙会较慢。",
+        "heavy": "大型开放场景、Nanite/Lumen 与 4K 渲染建议 32GB+ 内存、8 核以上与 8GB+ 独显。"
+      }
+    },
+    {
+      "id": "photoshop",
+      "name": "Adobe Photoshop",
+      "category": "设计",
+      "desc": "图像编辑",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 1,
+        "gpu_required": true,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "基础功能 1GB 显存即可运行；处理超大画布建议 2GB 以上独立显存。"
+      ],
+      "tiers": {
+        "good": "PS 2022–2024 常规修图、平面设计、网页切图：16GB 内存 + 8 核以上更从容。",
+        "usable": "PS 2025/2026 基础功能可正常运行；未达推荐内存或核心时，日常修图与常规图层处理没问题，批量导出会慢一些。",
+        "heavy": "超大画布（2GB+ 显存）、生成式填充、AI 神经滤镜、8K 批量导出会明显吃力，建议 16GB+ 内存、8 核、2GB+ 独立显存。"
+      }
+    },
+    {
+      "id": "illustrator",
+      "name": "Adobe Illustrator",
+      "category": "设计",
+      "desc": "矢量绘图",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16
+      },
+      "notes": [],
+      "tiers": {
+        "good": "常规矢量绘图、LOGO 与排版：16GB 内存 + 多核更流畅。",
+        "usable": "常规矢量文件可正常编辑；多画板、复杂渐变网格会变慢。",
+        "heavy": "超多画板、复杂网格与大型印刷文件建议 16GB+ 内存与独立显卡。"
+      }
+    },
+    {
+      "id": "premiere",
+      "name": "Adobe Premiere Pro",
+      "category": "设计",
+      "desc": "视频剪辑",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "macOS"
+        ],
+        "cpu_cores": 6,
+        "cpu_ghz": 2.0,
+        "ram_gb": 16,
+        "vram_gb": 4,
+        "gpu_required": true,
+        "storage_gb": 50,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "4K 剪辑建议 32GB 内存 + 独立显卡 + NVMe SSD。"
+      ],
+      "tiers": {
+        "good": "1080p 剪辑、基础调色与字幕：16GB 内存 + 8 核 + 独显较流畅。",
+        "usable": "1080p 短片与轻量项目可正常剪辑；未达推荐值时预览渲染会慢，建议开启代理剪辑。",
+        "heavy": "4K 多轨、复杂特效、H.265 实时预览建议 32GB 内存、8 核以上与 4GB+ 独显。"
+      }
+    },
+    {
+      "id": "aftereffects",
+      "name": "Adobe After Effects",
+      "category": "设计",
+      "desc": "影视特效合成",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 16,
+        "vram_gb": 2,
+        "storage_gb": 50,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "特效渲染吃内存与显卡，建议 32GB 内存 + 独立显卡。"
+      ],
+      "tiers": {
+        "good": "简单合成与 1080p 特效：16GB 内存 + 8 核较顺畅。",
+        "usable": "基础合成与模板修改可运行；复杂插件与多图层合成会明显变慢。",
+        "heavy": "4K 合成、三维摄像机跟踪、粒子插件建议 32GB+ 内存、8 核以上与独立显卡。"
+      }
+    },
+    {
+      "id": "lightroom",
+      "name": "Adobe Lightroom",
+      "category": "设计",
+      "desc": "照片后期处理",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [],
+      "tiers": {
+        "good": "RAW 批量导入与常规调色：16GB 内存 + 8 核较流畅。",
+        "usable": "单张 RAW 修图与导出可用；上千张批量处理会慢。",
+        "heavy": "大量高像素 RAW 批处理、AI 降噪建议 16GB+ 内存、8 核以上与独显。"
+      }
+    },
+    {
+      "id": "davinci",
+      "name": "DaVinci Resolve",
+      "category": "设计",
+      "desc": "专业调色与剪辑",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "GPU 加速剪辑/调色建议 8GB 以上显存的独立显卡。"
+      ],
+      "tiers": {
+        "good": "1080p 剪辑与调色：16GB 内存 + 独显可流畅运行。",
+        "usable": "1080p 基础调色可用；未达推荐值时降噪与动态模糊会变慢。",
+        "heavy": "4K/8K 调色、降噪与 Fusion 特效建议 32GB 内存、8 核以上与 8GB 独显。"
+      }
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "category": "设计",
+      "desc": "3D 建模与渲染",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "GPU 渲染需 NVIDIA CUDA / AMD HIP / Apple Metal 支持。"
+      ],
+      "tiers": {
+        "good": "中等复杂度建模与 1080p 渲染：16GB 内存 + 8 核较合适。",
+        "usable": "基础建模、低面数场景可正常使用；Cycles 渲染会较慢。",
+        "heavy": "高面数场景、Cycles GPU 渲染与流体模拟建议 32GB 内存、8 核以上与 8GB+ 独显。"
+      }
+    },
+    {
+      "id": "cinema4d",
+      "name": "Cinema 4D",
+      "category": "设计",
+      "desc": "3D 动画与渲染",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [],
+      "tiers": {
+        "good": "常规建模与轻量动画：16GB 内存 + 8 核较合适。",
+        "usable": "基础场景与低采样渲染可用；复杂材质与高质量渲染会慢。",
+        "heavy": "大型场景、Redshift/Octane GPU 渲染建议 32GB 内存与 8GB+ 独显。"
+      }
+    },
+    {
+      "id": "maya",
+      "name": "Autodesk Maya",
+      "category": "设计",
+      "desc": "三维动画制作",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "复杂场景建议 32GB 内存 + 独立显卡。"
+      ],
+      "tiers": {
+        "good": "常规建模、绑定与轻量动画：16GB 内存 + 8 核较合适。",
+        "usable": "基础建模与动画可运行；复杂场景与角色绑定会慢。",
+        "heavy": "大型场景、Arnold 渲染与动力学模拟建议 32GB 内存、8 核以上与独显。"
+      }
+    },
+    {
+      "id": "3dsmax",
+      "name": "3ds Max",
+      "category": "设计",
+      "desc": "三维建模与渲染",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "仅 Windows；需支持 Shader Model 5 的显卡。"
+      ],
+      "tiers": {
+        "good": "建筑/室内常规建模与效果图：16GB 内存 + 8 核较合适。",
+        "usable": "常规建模与 V-Ray 低采样出图可用；高采样渲染会慢。",
+        "heavy": "大型场景、高精度渲染与点云建议 32GB 内存 + 8GB 独显。"
+      }
+    },
+    {
+      "id": "solidworks",
+      "name": "SolidWorks",
+      "category": "设计",
+      "desc": "三维机械 CAD",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 2,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "仅 Windows；建议独立显卡并通过官方认证测试。"
+      ],
+      "tiers": {
+        "good": "常规零件建模与中等装配体：16GB 内存 + 8 核较流畅。",
+        "usable": "单零件与小型装配可用；大型装配体打开与重建会慢。",
+        "heavy": "上千零件装配、仿真分析建议 32GB 内存、8 核以上与专业显卡。"
+      }
+    },
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "category": "设计",
+      "desc": "建筑 3D 建模",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 1,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16
+      },
+      "notes": []
+    },
+    {
+      "id": "coreldraw",
+      "name": "CorelDRAW",
+      "category": "设计",
+      "desc": "矢量图形设计",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16
+      },
+      "notes": []
+    },
+    {
+      "id": "figma",
+      "name": "Figma 桌面版",
+      "category": "设计",
+      "desc": "协作 UI 设计",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch",
+      "category": "设计",
+      "desc": "macOS 界面设计工具",
+      "min": {
+        "os": [
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16
+      },
+      "notes": [
+        "仅 macOS 可用。"
+      ]
+    },
+    {
+      "id": "canva",
+      "name": "Canva 桌面版",
+      "category": "设计",
+      "desc": "在线图形设计",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "autocad",
+      "name": "AutoCAD（含 CAD 工具集）",
+      "category": "设计",
+      "desc": "AutoCAD 2024/2025/2026 计算机辅助设计",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.5,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "官方最低要求：64位系统、2.5GHz 以上（8 逻辑核）、8GB 内存、10GB 磁盘、1920×1080。",
+        "官方推荐：3GHz+ 处理器、32GB 内存、8GB 独立显存（DirectX 12）、SSD。",
+        "2D 制图核显/共享显存也可运行；大型图纸、点云与 3D 建模建议 32GB 内存 + 独立显卡。",
+        "不支持 ARM 架构处理器（如骁龙 Windows）；Apple Silicon Mac 可用原生版本。"
+      ],
+      "tiers": {
+        "good": "AutoCAD 2022–2024 常规 2D 制图、图纸审阅与标注：核显即可流畅运行。",
+        "usable": "AutoCAD 2024–2026 的 2D 制图在 8GB 内存、4 核下可正常使用；多图纸同时打开建议 16GB 内存。",
+        "heavy": "大型图纸、点云、三维建模与渲染建议 32GB 内存 + 8GB 独立显存；同时打开 Revit / 3ds Max 会更吃力。"
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama（本地大模型）",
+      "category": "AI",
+      "desc": "本地运行大语言模型",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "7B 模型约需 8GB 内存；13B+ 建议 16GB 以上，GPU 可显著加速。"
+      ],
+      "tiers": {
+        "good": "7B 量化模型在 16GB 内存下可流畅对话；8GB+ 显存明显加速。",
+        "usable": "3B–7B 小模型量化版可在纯 CPU 运行，响应较慢但可用。",
+        "heavy": "14B/32B 模型建议 32GB+ 内存或 12GB+ 显存；70B 级别需更大显存。"
+      }
+    },
+    {
+      "id": "lmstudio",
+      "name": "LM Studio",
+      "category": "AI",
+      "desc": "本地大模型桌面工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 16
+      },
+      "notes": [
+        "模型文件体积大，建议预留充足磁盘空间。"
+      ],
+      "tiers": {
+        "good": "7B 量化模型在 16GB 内存下体验较好；有独显可明显加速。",
+        "usable": "3B–7B 小模型可 CPU 运行，速度较慢。",
+        "heavy": "14B 及以上模型建议 32GB+ 内存或 12GB+ 显存。"
+      }
+    },
+    {
+      "id": "sdwebui",
+      "name": "Stable Diffusion WebUI",
+      "category": "AI",
+      "desc": "AI 绘图",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "gpu_required": true,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "推荐 NVIDIA 显卡 6GB+ 显存；纯 CPU 生成极慢。"
+      ],
+      "tiers": {
+        "good": "512–768 分辨率常规出图：8GB+ 显存较从容。",
+        "usable": "显存较小或纯 CPU 也能出图，但单张耗时较长，建议低分辨率 + 少采样步数。",
+        "heavy": "高分辨率放大、ControlNet 多控与批量出图建议 8GB+ 显存、16GB 内存。"
+      }
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "AI",
+      "desc": "节点式 AI 绘图工作流",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "vram_gb": 4,
+        "gpu_required": true,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "vram_gb": 8
+      },
+      "notes": [
+        "建议 NVIDIA 显卡 6GB+ 显存。"
+      ],
+      "tiers": {
+        "good": "常规工作流出图：8GB+ 显存较从容。",
+        "usable": "轻量化工作流可在小显存或 CPU 上跑，速度较慢。",
+        "heavy": "多模型串联、视频生成与高分辨率放大建议 8GB+ 显存、16GB+ 内存。"
+      }
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT 桌面版",
+      "category": "AI",
+      "desc": "OpenAI 官方客户端",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": [
+        "主要计算在云端，本地要求低，需联网。"
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft Copilot",
+      "category": "AI",
+      "desc": "微软 AI 助手",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": [
+        "云端智能助手，本地要求低，需联网。"
+      ]
+    },
+    {
+      "id": "vmware",
+      "name": "VMware Workstation",
+      "category": "虚拟机",
+      "desc": "桌面虚拟化",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "需 CPU 虚拟化支持；每个虚拟机还需单独分配内存与磁盘。"
+      ],
+      "tiers": {
+        "good": "同时开 2–3 台轻量虚拟机：16GB 内存 + 8 核较合适。",
+        "usable": "单台轻量 Linux/Windows 虚拟机可正常运行，建议分配 2–4GB 内存。",
+        "heavy": "多虚拟机、图形密集型系统或大型编译测试建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "virtualbox",
+      "name": "VirtualBox",
+      "category": "虚拟机",
+      "desc": "开源虚拟化",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 2.0,
+        "ram_gb": 4,
+        "storage_gb": 20
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": [
+        "需 CPU 虚拟化支持。"
+      ]
+    },
+    {
+      "id": "hyperv",
+      "name": "Hyper-V",
+      "category": "虚拟机",
+      "desc": "Windows 内置虚拟化",
+      "min": {
+        "os": [
+          "Windows 11",
+          "Windows 10"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 30
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "仅 Windows 专业版/企业版；需 CPU 虚拟化与二级地址转换（SLAT）。"
+      ],
+      "tiers": {
+        "good": "同时开 2–3 台轻量虚拟机：16GB 内存 + 8 核较合适。",
+        "usable": "单台轻量虚拟机可正常运行；需在 BIOS 开启虚拟化。",
+        "heavy": "多虚拟机与嵌套虚拟化建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "parallels",
+      "name": "Parallels Desktop",
+      "category": "虚拟机",
+      "desc": "macOS 虚拟化",
+      "min": {
+        "os": [
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 30
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "仅 macOS 可用，可运行 Windows/Linux 虚拟机。"
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam 客户端",
+      "category": "娱乐",
+      "desc": "游戏平台",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 15
+      },
+      "recommended": {
+        "ram_gb": 8,
+        "cpu_cores": 4
+      },
+      "notes": [
+        "客户端门槛低，具体游戏要求差异极大，请查看单款游戏说明。"
+      ]
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games Launcher",
+      "category": "娱乐",
+      "desc": "游戏平台",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "wegame",
+      "name": "WeGame",
+      "category": "娱乐",
+      "desc": "腾讯游戏平台",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "qqmusic",
+      "name": "QQ音乐 / 网易云音乐",
+      "category": "娱乐",
+      "desc": "在线音乐",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "category": "娱乐",
+      "desc": "在线音乐",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "vlc",
+      "name": "VLC 播放器",
+      "category": "娱乐",
+      "desc": "万能音视频播放器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "potplayer",
+      "name": "PotPlayer",
+      "category": "娱乐",
+      "desc": "高清视频播放器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "category": "娱乐",
+      "desc": "直播与录屏",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "游戏直播建议 16GB 内存 + 独立显卡，开播前先测试性能。"
+      ],
+      "tiers": {
+        "good": "1080p 直播与录制：16GB 内存 + 8 核 + 独显编码更稳。",
+        "usable": "1080p 基础录制可用；软件编码会占用较多 CPU，建议使用硬件编码。",
+        "heavy": "4K 60fps 多路推流与场景叠加建议 16GB+ 内存、8 核以上与独显。"
+      }
+    },
+    {
+      "id": "剪映",
+      "name": "剪映专业版 CapCut",
+      "category": "设计",
+      "desc": "短视频剪辑",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "4K 多轨剪辑建议 16GB 内存 + 独立显卡 + SSD。"
+      ],
+      "tiers": {
+        "good": "1080p 剪辑、字幕与基础特效：16GB 内存 + 8 核较流畅。",
+        "usable": "1080p 常规剪辑可用；多轨特效与 4K 素材会变慢。",
+        "heavy": "4K 多轨、AI 抠像与大量特效建议 16GB+ 内存、8 核以上与独立显卡。"
+      }
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "category": "工具",
+      "desc": "压缩解压",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 1,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "bandizip",
+      "name": "Bandizip",
+      "category": "工具",
+      "desc": "压缩解压",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "everything",
+      "name": "Everything",
+      "category": "工具",
+      "desc": "极速文件搜索",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 1,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "notepadpp",
+      "name": "Notepad++",
+      "category": "工具",
+      "desc": "文本编辑器",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 1,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "screenshot",
+      "name": "Snipaste",
+      "category": "工具",
+      "desc": "截图与贴图工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 1,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 1
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "utorrent",
+      "name": "qBittorrent",
+      "category": "工具",
+      "desc": "BT 下载工具",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "category": "工具",
+      "desc": "远程控制",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS",
+          "Linux"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "toDesk",
+      "name": "ToDesk",
+      "category": "工具",
+      "desc": "国产远程控制",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "360",
+      "name": "360 安全卫士",
+      "category": "安全",
+      "desc": "安全防护软件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 4
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "火绒",
+      "name": "火绒安全软件",
+      "category": "安全",
+      "desc": "轻量安全防护",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 2,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 4
+      },
+      "notes": []
+    },
+    {
+      "id": "defender",
+      "name": "Microsoft Defender",
+      "category": "安全",
+      "desc": "Windows 内置杀毒",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": [
+        "系统内置，无需单独安装。"
+      ]
+    },
+    {
+      "id": "bitdefender",
+      "name": "Bitdefender",
+      "category": "安全",
+      "desc": "杀毒软件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 4
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "bitwarden",
+      "name": "密码管理器（Bitwarden）",
+      "category": "安全",
+      "desc": "开源密码管理",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 1.0,
+        "ram_gb": 4,
+        "storage_gb": 2
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "matlab",
+      "name": "MATLAB",
+      "category": "教育科研",
+      "desc": "科学计算与仿真",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux",
+          "macOS"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.0,
+        "ram_gb": 8,
+        "storage_gb": 20,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 16,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "大型仿真建议 32GB 内存 + SSD。"
+      ],
+      "tiers": {
+        "good": "常规脚本、数据分析与中等矩阵运算：16GB 内存 + 8 核较流畅。",
+        "usable": "日常计算与绘图可正常运行；超大规模矩阵或仿真会慢。",
+        "heavy": "大型 Simulink 仿真、海量数据处理建议 32GB 内存、8 核以上。"
+      }
+    },
+    {
+      "id": "spss",
+      "name": "IBM SPSS Statistics",
+      "category": "教育科研",
+      "desc": "统计分析软件",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "macOS"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 2.0,
+        "ram_gb": 4,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "origin",
+      "name": "OriginLab",
+      "category": "教育科研",
+      "desc": "科学绘图与数据分析",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 2,
+        "cpu_ghz": 2.0,
+        "ram_gb": 4,
+        "storage_gb": 10
+      },
+      "recommended": {
+        "ram_gb": 8
+      },
+      "notes": []
+    },
+    {
+      "id": "ansys",
+      "name": "ANSYS",
+      "category": "教育科研",
+      "desc": "工程仿真",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11",
+          "Linux"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.5,
+        "ram_gb": 16,
+        "storage_gb": 40,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "有限元仿真吃内存与 CPU，建议 32GB 以上内存 + 多核 CPU + SSD。"
+      ],
+      "tiers": {
+        "good": "中小规模仿真前处理与求解：32GB 内存 + 8 核较合适。",
+        "usable": "简单模型可运行；网格划分与求解耗时较长。",
+        "heavy": "大规模网格、非线性与多物理场耦合建议 32GB+ 内存、多核高频 CPU 与专业显卡。"
+      }
+    },
+    {
+      "id": "revit",
+      "name": "Autodesk Revit",
+      "category": "教育科研",
+      "desc": "建筑信息模型 BIM",
+      "min": {
+        "os": [
+          "Windows 10",
+          "Windows 11"
+        ],
+        "cpu_cores": 4,
+        "cpu_ghz": 2.5,
+        "ram_gb": 16,
+        "storage_gb": 30,
+        "ssd": true
+      },
+      "recommended": {
+        "ram_gb": 32,
+        "cpu_cores": 8
+      },
+      "notes": [
+        "大型模型建议 32GB 内存 + SSD + 独立显卡。"
+      ],
+      "tiers": {
+        "good": "中小型建筑模型与常规出图：32GB 内存 + 8 核较合适。",
+        "usable": "小型项目可正常使用；模型变大后同步与渲染会明显变慢。",
+        "heavy": "大型 BIM 协同、碰撞检查与渲染建议 32GB+ 内存、8 核以上与 8GB 独显。"
+      }
+    }
   ]
 }
