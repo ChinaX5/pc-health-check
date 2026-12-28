@@ -18,6 +18,7 @@ import advisor
 import hardware
 import perf
 import qa
+import updatecheck
 import websearch
 
 BASE = Path(__file__).resolve().parent
@@ -129,6 +130,12 @@ class Handler(BaseHTTPRequestHandler):
                     self._json({"os": result})
             except Exception as exc:
                 self._json({"error": str(exc)}, 500)
+        elif path == "/api/update":
+            try:
+                self._json(updatecheck.check(force=params.get("force") == ["1"]))
+            except Exception as exc:
+                self._json({"ok": False, "available": False,
+                            "current": updatecheck.CURRENT_VERSION, "reason": str(exc)})
         elif path == "/api/health":
             self._json({"ok": True})
         else:
@@ -202,7 +209,7 @@ def main() -> None:
 
     url = f"http://127.0.0.1:{port}"
     print("=" * 56)
-    print("  电脑配置检测与兼容性助手 v2（问答版）")
+    print(f"  电脑配置检测与兼容性助手 v{updatecheck.CURRENT_VERSION}（问答版）")
     print(f"  已启动: {url}")
     print("  正在后台预读硬件信息…")
     print("  按 Ctrl+C 退出")
