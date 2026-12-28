@@ -205,9 +205,11 @@ def _match_software(text: str, db: list[dict[str, Any]]) -> dict[str, Any] | Non
 # ============================================================
 
 VERDICT_TEXT = {
-    "pass": ("✅ 推荐安装", "当前硬件满足要求，可以放心安装使用。"),
-    "marginal": ("⚠️ 谨慎安装", "能装上并运行，但部分条件未达推荐值，体验可能打折。"),
-    "fail": ("❌ 不满足", "当前硬件不满足关键要求，安装后很可能无法正常运行。"),
+    "pass": ("✅ 推荐安装", "最低要求与推荐配置均满足，可以放心安装使用。"),
+    "baseline": ("✅ 可安装", "满足官方最低要求，可以安装并正常使用；未达推荐配置的部分，在较新版本或大项目上会慢一些。"),
+    "unknown": ("❓ 需核实", "部分最低要求无法自动确认，请对照软件官网说明核实后再安装。"),
+    "marginal": ("⚠️ 谨慎安装", "存在需要留意的限制条件，安装前请核对下方说明。"),
+    "fail": ("❌ 不满足最低要求", "当前硬件不满足关键要求，安装后很可能无法正常运行。"),
     "eol": ("⚠️ 不建议新装", "硬件满足要求，但官方已停止支持，不建议作为新系统安装。"),
 }
 
@@ -226,8 +228,9 @@ def _reason_lines(checks: list[dict[str, Any]], only_failed: bool = False) -> li
     return lines
 
 
-def _suggestions(checks: list[dict[str, Any]], notes: list[str]) -> list[str]:
-    """针对不满足项给出具体建议。"""
+def _suggestions(checks: list[dict[str, Any]], notes: list[str],
+                 verdict: str = "") -> list[str]:
+    """针对「最低要求」不满足项给出具体建议；推荐项差距由分档说明承载，不写成警告。"""
     tips: list[str] = []
     label_map = {
         # 安全启动/TPM 是 BIOS 设置项，提醒由 notes 统一提供，避免重复
@@ -235,17 +238,19 @@ def _suggestions(checks: list[dict[str, Any]], notes: list[str]) -> list[str]:
         "CPU 在支持列表内": "该 CPU 不在官方支持列表，可考虑 ESU 延期方案或更换硬件。",
         "内存": "建议加装内存条至要求容量。",
         "存储空间": "建议清理磁盘或更换更大容量的硬盘。",
-        "显存": "该软件依赖独立显卡，建议配置满足显存要求的显卡。",
-        "独立/物理显卡": "该软件需要独立显卡，集成显卡难以流畅运行。",
-        "推荐内存": "达到推荐内存后体验更好，建议升级。",
-        "推荐 CPU 核心": "核心数偏少，多任务处理会吃力。",
-        "固态硬盘": "强烈建议安装在 SSD 上，速度差异明显。",
+        "显存": "该软件最低要求依赖独立显存，建议配置满足显存要求的显卡或改用对显存要求更低的老版本。",
+        "显卡": "该软件需要可用显卡，请确认显卡驱动已正常安装。",
         "操作系统": "该软件不支持当前操作系统，请更换系统或选择替代软件。",
     }
     seen = set()
     for c in checks:
+        if c["level"] != "required":
+            continue
         if c["ok"] is False and c["label"] in label_map and c["label"] not in seen:
             tips.append(label_map[c["label"]])
+            seen.add(c["label"])
+        elif c["ok"] is None and c["label"] not in seen:
+            tips.append(f"{c['label']}未能自动确认（要求 {c['required']}，当前 {c['actual']}），建议对照官网核实。")
             seen.add(c["label"])
     for n in notes:
         if n not in tips:
@@ -255,24 +260,27 @@ def _suggestions(checks: list[dict[str, Any]], notes: list[str]) -> list[str]:
 
 def _format_answer(title: str, result: dict[str, Any], kind: str,
                    hardware: dict[str, Any] | None = None) -> dict[str, Any]:
-    verdict = result.get("verdict", "marginal")
+    verdict = result.get("verdict", "baseline")
     # 系统建议：安装建议(advice)优先于硬件能力(verdict)，避免"硬件满足却说基本可用"
     advice = result.get("advice")
     show_verdict = advice if advice else verdict
-    headline, base = VERDICT_TEXT.get(show_verdict, VERDICT_TEXT["marginal"])
+    headline, base = VERDICT_TEXT.get(show_verdict, VERDICT_TEXT["baseline"])
     checks = result.get("checks", [])
     notes = result.get("notes", [])
     failed = [c for c in checks if c["level"] == "required" and c["ok"] is False]
+    rec_gaps = result.get("rec_gaps", [])
     summary = f"{headline} {title}。{base}"
     if failed:
         names = "、".join(c["label"] for c in failed)
         summary += f" 主要问题：{names}。"
+    elif rec_gaps and kind == "software":
+        summary += " 未达推荐项：" + "、".join(rec_gaps[:2]) + "（不影响安装，详见下方分档说明）。"
     hardware_lines = _reason_lines(checks, only_failed=True) if failed else []
     passed_lines = []
-    if verdict == "pass":
+    if show_verdict in ("pass", "baseline"):
         passed_lines = [f"✓ {c['label']}：{c['actual']}" for c in checks
                         if c["level"] == "required" and c["ok"] is True][:6]
-    return {
+    ans = {
         "kind": kind,
         "title": title,
         "verdict": show_verdict,  # 问答徽章与结论一致用"安装建议"
@@ -280,9 +288,14 @@ def _format_answer(title: str, result: dict[str, Any], kind: str,
         "summary": summary,
         "blockers": hardware_lines,
         "passed": passed_lines,
-        "suggestions": _suggestions(checks, notes),
+        "suggestions": _suggestions(checks, notes, show_verdict),
         "checks": checks,
     }
+    if result.get("tiers"):
+        ans["tiers"] = result["tiers"]
+    if rec_gaps:
+        ans["rec_gaps"] = rec_gaps
+    return ans
 
 
 def _hardware_summary(hw: dict[str, Any]) -> dict[str, Any]:
@@ -353,8 +366,9 @@ def _web_answer(web_result: dict[str, Any], question: str) -> dict[str, Any]:
         url = s.get("url", "")
         if url:
             sources_lines.append(f"🔗 {title} — {url}")
-    if ok and verdict in ("pass", "marginal", "fail"):
-        headline = {"pass": "✅ 联网核实：满足要求", "marginal": "⚠️ 联网核实：基本满足",
+    if ok and verdict in ("pass", "baseline", "marginal", "fail"):
+        headline = {"pass": "✅ 联网核实：满足推荐配置", "baseline": "✅ 联网核实：满足最低要求",
+                    "marginal": "⚠️ 联网核实：基本满足",
                     "fail": "❌ 联网核实：不满足要求"}.get(verdict, "联网核实")
     elif ok:
         headline = "🔍 联网检索结果"
@@ -365,7 +379,7 @@ def _web_answer(web_result: dict[str, Any], question: str) -> dict[str, Any]:
     if os_hint:
         summary += f"（检索显示涉及平台：{'、'.join(os_hint[:6])}）"
 
-    return {
+    ans = {
         "kind": "web",
         "title": web_result.get("name", question),
         "verdict": verdict,
@@ -379,6 +393,11 @@ def _web_answer(web_result: dict[str, Any], question: str) -> dict[str, Any]:
         "searched_at": web_result.get("checked_at", ""),
         "requirements": req,
     }
+    if web_result.get("tiers"):
+        ans["tiers"] = web_result["tiers"]
+    if web_result.get("rec_gaps"):
+        ans["rec_gaps"] = web_result["rec_gaps"]
+    return ans
 
 
 def _help_answer() -> dict[str, Any]:
