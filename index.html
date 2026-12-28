@@ -98,12 +98,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 .quick .grp{font-size:11.5px;color:var(--muted);align-self:center;margin-right:2px}
 .system-note{background:var(--hint-bg);border:1px solid var(--hint-line);color:var(--hint-fg);border-radius:8px;
   padding:9px 13px;font-size:12px;margin-bottom:16px}
+/* 更新提醒：一条克制提示条，不弹窗、不打断使用 */
+.update-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--brand-soft);
+  border:1px solid var(--brand-line);border-radius:8px;padding:9px 14px;margin:12px 0 0;font-size:12.5px;color:var(--text)}
+.update-bar[hidden]{display:none}
+.update-bar .ub-text{flex:1;min-width:200px}
+.update-bar .ub-text b{color:var(--brand)}
+.update-bar .btn{height:28px;padding:0 11px;font-size:12px}
+.update-bar a.btn{text-decoration:none}
 
 /* 回答卡片 */
 .answer{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
   box-shadow:var(--shadow);overflow:hidden;margin-top:16px}
 .answer-head{padding:18px 22px;border-left:4px solid var(--primary)}
 .answer-head.pass{border-left-color:var(--success)}
+.answer-head.baseline{border-left-color:var(--brand)}
 .answer-head.marginal{border-left-color:var(--warn)}
 .answer-head.fail{border-left-color:var(--danger)}
 .answer-head.info{border-left-color:var(--primary)}
@@ -112,6 +121,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 .a-line h3{flex:1;font-size:17px}
 .badge{padding:3px 11px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap}
 .badge.pass{background:var(--success-soft);color:var(--success)}
+.badge.baseline{background:var(--primary-soft);color:var(--brand)}
 .badge.marginal{background:var(--warn-soft);color:var(--warn)}
 .badge.fail{background:var(--danger-soft);color:var(--danger)}
 .badge.info{background:var(--primary-soft);color:var(--primary)}
@@ -128,7 +138,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 .line-list li.src a{color:var(--brand);text-decoration:underline;word-break:break-all;line-height:1.5}
 .web-hint{margin-top:12px;font-size:12px;color:var(--hint-fg);background:var(--hint-bg);border:1px solid var(--hint-line);
   border-radius:8px;padding:8px 11px;line-height:1.6}
+/* 版本与场景分档：流畅 / 可用 / 吃力，用中性信息色，不做警告感 */
+.tier-box{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.tier-row{display:flex;align-items:flex-start;gap:11px;padding:9px 13px;font-size:12.8px;line-height:1.6;
+  border-bottom:1px dashed var(--border)}
+.tier-row:last-child{border-bottom:0}
+.tier-tag{flex:none;min-width:44px;height:22px;border-radius:4px;font-size:11.5px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.tier-tag.good{background:var(--success-soft);color:var(--success)}
+.tier-tag.ok{background:var(--primary-soft);color:var(--brand)}
+.tier-tag.heavy{background:var(--warn-soft);color:var(--warn)}
 .tip-box{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn);border-radius:8px;padding:11px 14px;font-size:13px}
+.tip-box.neutral{background:var(--hint-bg);border-color:var(--hint-line);color:var(--muted)}
 .tip-box ul{margin-left:18px;margin-top:4px}
 .tip-box li{margin:3px 0}
 .empty-hint{text-align:center;color:var(--muted);padding:30px 10px;font-size:13.5px}
@@ -180,12 +201,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 /* 检测时间：单独提示条，不进配置列表（参考用户图3的浅底圆角横条） */
 .hw-time{background:var(--hint-bg);border:1px solid var(--hint-line);color:var(--hint-fg);
   border-radius:8px;padding:9px 14px;margin-top:13px;font-size:12px;line-height:1.6}
-/* 检查项：要求值 vs 实测值 用颜色区分 */
+/* 检查项：要求值 vs 实测值 用颜色区分；推荐项未达不算缺陷，用中性提示色 */
 .check-row .req{color:var(--brand);font-weight:600}
 .check-row .act{color:var(--success);font-weight:600}
 .check-row.is-fail .req{color:var(--danger)}
 .check-row.is-fail .act{color:var(--danger)}
 .check-row.is-ok .act{color:var(--success)}
+.check-row.is-rec .req{color:var(--warn)}
+.check-row.is-rec .act{color:var(--muted)}
 .check-sep{color:var(--muted);margin:0 2px}
 .loading{position:fixed;inset:0;background:rgba(246,248,250,.9);display:grid;place-items:center;z-index:50}
 .loading .box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 34px;text-align:center;box-shadow:var(--shadow)}
@@ -221,6 +244,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 </head>
 <body>
 <div class="app">
+  <div class="update-bar" id="updateBar" hidden>
+    <span class="ub-text" id="updateText"></span>
+    <a class="btn btn-primary" id="updateLink" href="https://github.com/ChinaX5/pc-health-check/releases/latest" target="_blank" rel="noopener">查看更新</a>
+    <button class="btn" id="updateDismiss">稍后提醒</button>
+  </div>
+
   <header class="header">
     <div class="brand">
       <div class="logo" aria-label="电脑配置检测与兼容性助手徽标"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="电脑配置检测与兼容性助手">
@@ -321,7 +350,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
         <div class="footer-sub">扫码关注公众号，获取更多实用工具与电脑知识</div>
       </div>
     </div>
-    <div class="footer-note">电脑配置检测与兼容性助手 · 零依赖，拷到任意电脑均可运行<br>检测结果仅供参考，最终以官方要求为准</div>
+    <div class="footer-note">电脑配置检测与兼容性助手 v2.3.0 · 零依赖，拷到任意电脑均可运行<br>检测结果仅供参考，最终以官方要求为准 · <a href="#" id="btnCheckUpdate" style="color:var(--brand);text-decoration:none">检查更新</a></div>
   </footer>
 </div>
 
@@ -331,8 +360,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Micr
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const VB = {pass:'推荐安装',marginal:'谨慎安装',fail:'不满足',eol:'不建议新装',info:'信息',unknown:'未能判断'};
-const BC = {pass:'pass',marginal:'marginal',fail:'fail',eol:'marginal',info:'info',unknown:'info'};
+const VB = {pass:'推荐安装',baseline:'可安装',marginal:'谨慎安装',fail:'不满足最低要求',eol:'不建议新装',info:'信息',unknown:'需核实'};
+const BC = {pass:'pass',baseline:'baseline',marginal:'marginal',fail:'fail',eol:'marginal',info:'info',unknown:'info'};
 let REPORT=null;
 
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');
@@ -446,9 +475,11 @@ function renderHardware(hw, perf){
 function checkRows(checks){
   // setup 级（BIOS 设置项）单独渲染为提醒，不混进硬件能力检查
   return checks.filter(c=>c.level!=='setup').map(c=>{
-    const ic=c.ok===true?'<span class="ok">✓</span>':c.ok===false?'<span class="no">✕</span>':'<span class="unk">?</span>';
-    const cls=c.ok===true?'is-ok':c.ok===false?'is-fail':'';
-    const reqLabel=(c.level==='recommended')?'推荐':'要求';
+    const isRec=c.level==='recommended';
+    const ic=c.ok===true?'<span class="ok">✓</span>':c.ok===false?
+      (isRec?'<span class="unk">○</span>':'<span class="no">✕</span>'):'<span class="unk">?</span>';
+    const cls=c.ok===true?'is-ok':c.ok===false?(isRec?'is-rec':'is-fail'):'';
+    const reqLabel=isRec?'推荐':'要求';
     return `<div class="check-row ${cls}">${ic}<span class="check-label">${esc(c.label)}</span>`+
       `<span>${reqLabel} <span class="req">${esc(c.required)}</span>`+
       `<span class="check-sep">·</span>实际 <span class="act">${esc(c.actual)}</span></span></div>`;
@@ -510,9 +541,16 @@ function renderAnswer(a){
   }
   body+=linkHtml(a.passed);
   if(isWeb && a.searched_at) body+=`<div style="font-size:11.5px;color:var(--muted);margin-top:8px">检索时间：${esc(a.searched_at)} · 自动检索仅供参考，请以官网为准</div>`;
+  if(a.tiers){
+    const rows=[['good','流畅',a.tiers.good],['ok','可用',a.tiers.usable],['heavy','吃力',a.tiers.heavy]]
+      .filter(x=>x[2]).map(([cls,label,text])=>
+        `<div class="tier-row"><span class="tier-tag ${cls}">${label}</span><span>${esc(text)}</span></div>`).join('');
+    if(rows) body+=`<div class="section-t">版本与场景参考（按本机配置估算，仅供参考）</div><div class="tier-box">${rows}</div>`;
+  }
   if(a.suggestions.length){
     const tips=a.suggestions.slice(0,a.kind==='hardware'?1:undefined).map(s=>`<li>${esc(s)}</li>`).join('');
-    body+=`<div class="tip-box"><b>💡 建议</b><ul>${tips}</ul></div>`;
+    const neutral=(a.verdict==='pass'||a.verdict==='baseline'||a.verdict==='info');
+    body+=`<div class="tip-box${neutral?' neutral':''}"><b>💡 说明与建议</b><ul>${tips}</ul></div>`;
   }
   if(a.checks&&a.checks.length&&a.kind!=='hardware')
     body+=`<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--muted);font-size:12.5px">查看逐项检查明细</summary><div style="margin-top:8px">${checkRows(a.checks)}</div></details>`;
@@ -595,7 +633,36 @@ $('#btnAsk').addEventListener('click',()=>ask());
 $('#askInput').addEventListener('keydown',e=>{if(e.key==='Enter')ask();});
 $('#btnRescan').addEventListener('click',scan);
 $('#btnExport').addEventListener('click',exportReport);
+
+// 更新提醒：启动后静默查询，发现新版本才显示提示条；离线或失败一律静默
+const APP_VERSION='2.3.0';
+const UPDATE_DISMISS_KEY='pchealth_dismissed_update';
+function _dismissed(v){try{return localStorage.getItem(UPDATE_DISMISS_KEY)===v;}catch(_){return false;}}
+function _dismiss(v){try{localStorage.setItem(UPDATE_DISMISS_KEY,v);}catch(_){}}
+async function checkUpdate(manual){
+  try{
+    const d=await fetchJSON('/api/update'+(manual?'?force=1':''),null,0);
+    if(!d||!d.available){
+      if(manual) toast('当前已是最新版本 v'+APP_VERSION);
+      return;
+    }
+    if(!manual && _dismissed(d.latest)) return;
+    $('#updateText').innerHTML=`发现新版本 <b>v${esc(d.latest)}</b>，当前 v${esc(d.current||APP_VERSION)}，建议更新以获得新功能与最新软件库。`;
+    $('#updateLink').href=d.url||'https://github.com/ChinaX5/pc-health-check/releases/latest';
+    $('#updateLink').dataset.version=d.latest;
+    $('#updateBar').hidden=false;
+  }catch(e){ if(manual) toast('检查更新失败：'+e.message); }
+}
+$('#updateDismiss').addEventListener('click',()=>{
+  _dismiss($('#updateLink').dataset.version||'');
+  $('#updateBar').hidden=true;
+});
+$('#btnCheckUpdate').addEventListener('click',e=>{e.preventDefault();checkUpdate(true);});
+
 scan();
+setTimeout(()=>checkUpdate(false),800);
+const qp=new URLSearchParams(location.search).get('q');
+if(qp) setTimeout(()=>ask(qp),600);
 </script>
 </body>
 </html>
