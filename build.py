@@ -17,14 +17,14 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 # 按依赖顺序：被依赖的在前
-MODULES = ["hardware.py", "advisor.py", "perf.py", "qa.py", "websearch.py", "app.py"]
+MODULES = ["hardware.py", "advisor.py", "perf.py", "qa.py", "websearch.py", "updatecheck.py", "app.py"]
 
 # 单文件顶层显式 import 所有标准库依赖，确保 PyInstaller 静态分析能收集到
 # （exec 字符串里的 import 对打包器不可见，必须在此声明）
 TOP_IMPORTS = """import sys as _sys
 import types as _types
 import __future__
-import json, os, platform, re, subprocess, threading, webbrowser
+import json, os, platform, re, subprocess, threading, time, webbrowser
 import html, socket, urllib.parse, urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -71,6 +71,7 @@ def _install(_name: str, _src: str):
     parts.append("_perf = _install('perf', _perf_src)\n")
     parts.append("_qa = _install('qa', _qa_src)\n")
     parts.append("_websearch = _install('websearch', _websearch_src)\n")
+    parts.append("_updatecheck = _install('updatecheck', _updatecheck_src)\n")
     parts.append("_app = _install('app', _app_src)\n\n")
 
     # 3) 注入内嵌资源到 app 模块（覆盖其模块级变量），再启动
