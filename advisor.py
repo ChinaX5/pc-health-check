@@ -277,8 +277,71 @@ def advise_os(hw: dict[str, Any]) -> list[dict[str, Any]]:
 # 软件兼容性
 # ============================================================
 
+def _is_discrete_gpu(g: dict[str, Any]) -> bool:
+    """区分独立显卡与集成/核显，避免把核显当独显给出乐观结论。"""
+    n = str(g.get("name", "")).lower()
+    if any(k in n for k in ("iris", "uhd", "hd graphics", "vega", "radeon graphics",
+                            "apple", "adreno", "mali")):
+        return False
+    return any(k in n for k in ("geforce", "rtx", "gtx", "quadro", "nvidia",
+                                "radeon rx", "rx ", "arc a", "arc b", "firepro"))
+
+
+def _software_evaluate(checks: list[dict[str, Any]]) -> tuple[str, int, float]:
+    """软件判定只以「最低要求」定兼容性，推荐项只影响体验分级。
+
+    verdict:
+      fail     - 不满足最低要求（硬性门槛未过）
+      unknown  - 有最低要求无法自动确认
+      baseline - 满足全部最低要求，但部分推荐项未达
+      pass     - 最低要求与推荐项均满足
+    """
+    req = [c for c in checks if c["level"] == "required"]
+    rec = [c for c in checks if c["level"] == "recommended"]
+    failed = [c for c in req if c["ok"] is False]
+    unknown = [c for c in req if c["ok"] is None]
+    if failed:
+        return "fail", max(5, 45 - len(failed) * 9), 0.0
+    if unknown:
+        return "unknown", 58, 0.0
+    ratio = (sum(1 for c in rec if c["ok"]) / len(rec)) if rec else 1.0
+    verdict = "pass" if ratio >= 1.0 else "baseline"
+    return verdict, 88 + int(12 * ratio), ratio
+
+
+def _gap_text(c: dict[str, Any]) -> str:
+    req = str(c["required"])
+    if any(ch.isdigit() for ch in req):
+        return f"{c['label']} {req}（当前 {c['actual']}）"
+    return f"{c['label']}：{c['actual']}"
+
+
+def _tiers(soft: dict[str, Any], checks: list[dict[str, Any]]) -> dict[str, str]:
+    """生成「流畅 / 可用 / 吃力」三档版本与场景参考。
+
+    优先使用软件库里人工核定的 tiers；没有时按实测与推荐项差距生成通用说明，
+    不臆造具体版本号。
+    """
+    custom = soft.get("tiers")
+    if isinstance(custom, dict) and all(custom.get(k) for k in ("good", "usable", "heavy")):
+        return {k: str(custom[k]) for k in ("good", "usable", "heavy")}
+    gaps = [c for c in checks if c["level"] == "recommended" and c["ok"] is False]
+    gap_text = "、".join(_gap_text(c) for c in gaps)
+    if gap_text:
+        return {
+            "good": "满足最低与推荐配置，常规版本与日常使用可以流畅运行。",
+            "usable": f"满足官方最低要求，基础功能可正常安装使用；距推荐配置还差 {gap_text}，多任务或大项目时速度会慢一些。",
+            "heavy": f"处理大型文件、同时运行多个程序，或安装对资源要求更高的新版本时可能吃力；建议先补齐 {gap_text} 再上高负载场景。",
+        }
+    return {
+        "good": "最低要求与推荐配置均满足，常规版本与较重的任务都能较从容地运行。",
+        "usable": "当前配置已覆盖常用场景，可直接安装使用。",
+        "heavy": "若继续叠加超大型项目、虚拟机或本地大模型等重负载，仍建议按软件官网最新推荐配置评估。",
+    }
+
+
 def check_software(hw: dict[str, Any], soft: dict[str, Any]) -> dict[str, Any]:
-    """对单款软件做兼容性判断。"""
+    """对单款软件做兼容性判断：最低要求管能不能装，推荐配置管体验分档。"""
     minimum = soft.get("min") or {}
     recommended = soft.get("recommended") or {}
     checks: list[dict[str, Any]] = []
@@ -312,13 +375,18 @@ def check_software(hw: dict[str, Any], soft: dict[str, Any]) -> dict[str, Any]:
     best_vram = max((_num(g.get("vram_gb")) for g in gpus), default=0.0)
     need_vram = _num(minimum.get("vram_gb"))
     gpu_required = bool(minimum.get("gpu_required"))
+    has_discrete = any(_is_discrete_gpu(g) for g in gpus)
     if gpu_required or need_vram:
-        checks.append(_ck("独立/物理显卡", "需要", 
+        checks.append(_ck("显卡", "需要",
                           ", ".join(g.get("name", "") for g in gpus) or "未识别",
                           bool(gpus)))
         if need_vram:
             checks.append(_ck("显存", f"≥{need_vram:g} GB", f"{best_vram:g} GB",
                               best_vram >= need_vram))
+        # 独显属于推荐项：核显也能装、能跑基础功能，但大项目/新版会吃力
+        checks.append(_ck("独立显卡（大项目/新版）", "建议配备",
+                          "已配备独立显卡" if has_discrete else "检测到集成显卡",
+                          has_discrete, "recommended"))
 
     disk = _max_disk_gb(hw)
     need_disk = _num(minimum.get("storage_gb"))
@@ -343,24 +411,29 @@ def check_software(hw: dict[str, Any], soft: dict[str, Any]) -> dict[str, Any]:
         checks.append(_ck("推荐 CPU 核心", f"≥{int(rec_cores)} 核",
                           f"{cpu.get('cores')} 核",
                           _num(cpu.get("cores")) >= rec_cores, "recommended"))
+    rec_vram = _num(recommended.get("vram_gb"))
+    if rec_vram:
+        checks.append(_ck("推荐显存", f"≥{rec_vram:g} GB", f"{best_vram:g} GB",
+                          best_vram >= rec_vram, "recommended"))
 
-    verdict, score = _evaluate(checks)
+    verdict, score, _ = _software_evaluate(checks)
     notes = list(soft.get("notes", []))
-    if gpu_required and gpus and best_vram and any(
-            "iris" in g.get("name", "").lower() or "uhd" in g.get("name", "").lower()
-            for g in gpus):
-        notes.append("检测到集成显卡，显存为共享内存，实际图形性能可能低于标称。")
+    if gpu_required and not has_discrete and gpus:
+        notes.append("检测到集成显卡，显存为共享内存；基础功能可运行，但大画布、AI 或 3D 类任务建议配备独立显卡。")
+    rec_gaps = [_gap_text(c) for c in checks
+                if c["level"] == "recommended" and c["ok"] is False]
     return {
         "id": soft.get("id", ""), "name": soft.get("name", ""),
         "category": soft.get("category", "其他"), "verdict": verdict,
         "score": int(score), "checks": checks, "notes": notes,
+        "tiers": _tiers(soft, checks), "rec_gaps": rec_gaps,
     }
 
 
 def check_all_software(hw: dict[str, Any], software: list[dict[str, Any]]) -> list[dict[str, Any]]:
     results = [check_software(hw, s) for s in software]
-    order = {"pass": 0, "marginal": 1, "fail": 2}
-    results.sort(key=lambda r: (order.get(r["verdict"], 3), -r["score"]))
+    order = {"pass": 0, "baseline": 1, "marginal": 2, "fail": 3, "unknown": 4}
+    results.sort(key=lambda r: (order.get(r["verdict"], 5), -r["score"]))
     return results
 
 
